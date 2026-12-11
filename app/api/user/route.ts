@@ -114,7 +114,7 @@ export async function POST(request: NextRequest) {
         data: {
           id: userId,
           name: values.name,
-          email: values.email,
+          email: values.email.toLowerCase().trim(),
           createdAt: now,
           updatedAt: now,
           jobTitleId: values.jobTitle,

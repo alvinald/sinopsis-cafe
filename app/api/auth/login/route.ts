@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
   const email = parsed.data.email.trim().toLowerCase();
 
   const user = await prisma.user.findFirst({
-    where: { email, isDeleted: false },
+    where: { email: email, isDeleted: false },
     select: {
       id: true,
       status: true,
@@ -40,7 +40,6 @@ export async function POST(request: NextRequest) {
       },
     },
   });
-
   const passwordHash = user?.accounts[0]?.password;
 
   if (
