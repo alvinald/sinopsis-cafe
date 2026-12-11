@@ -234,6 +234,7 @@ export type ItemWhereInput = {
   isDeleted?: Prisma.BoolFilter<"Item"> | boolean
   stockOutItems?: Prisma.StockOutItemListRelationFilter
   stockInItems?: Prisma.StockInItemListRelationFilter
+  stockCheckpoints?: Prisma.StockCheckpointListRelationFilter
 }
 
 export type ItemOrderByWithRelationInput = {
@@ -246,6 +247,7 @@ export type ItemOrderByWithRelationInput = {
   isDeleted?: Prisma.SortOrder
   stockOutItems?: Prisma.StockOutItemOrderByRelationAggregateInput
   stockInItems?: Prisma.StockInItemOrderByRelationAggregateInput
+  stockCheckpoints?: Prisma.StockCheckpointOrderByRelationAggregateInput
 }
 
 export type ItemWhereUniqueInput = Prisma.AtLeast<{
@@ -261,6 +263,7 @@ export type ItemWhereUniqueInput = Prisma.AtLeast<{
   isDeleted?: Prisma.BoolFilter<"Item"> | boolean
   stockOutItems?: Prisma.StockOutItemListRelationFilter
   stockInItems?: Prisma.StockInItemListRelationFilter
+  stockCheckpoints?: Prisma.StockCheckpointListRelationFilter
 }, "id" | "sku">
 
 export type ItemOrderByWithAggregationInput = {
@@ -301,6 +304,7 @@ export type ItemCreateInput = {
   isDeleted?: boolean
   stockOutItems?: Prisma.StockOutItemCreateNestedManyWithoutItemInput
   stockInItems?: Prisma.StockInItemCreateNestedManyWithoutItemInput
+  stockCheckpoints?: Prisma.StockCheckpointCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateInput = {
@@ -313,6 +317,7 @@ export type ItemUncheckedCreateInput = {
   isDeleted?: boolean
   stockOutItems?: Prisma.StockOutItemUncheckedCreateNestedManyWithoutItemInput
   stockInItems?: Prisma.StockInItemUncheckedCreateNestedManyWithoutItemInput
+  stockCheckpoints?: Prisma.StockCheckpointUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemUpdateInput = {
@@ -325,6 +330,7 @@ export type ItemUpdateInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stockOutItems?: Prisma.StockOutItemUpdateManyWithoutItemNestedInput
   stockInItems?: Prisma.StockInItemUpdateManyWithoutItemNestedInput
+  stockCheckpoints?: Prisma.StockCheckpointUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateInput = {
@@ -337,6 +343,7 @@ export type ItemUncheckedUpdateInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stockOutItems?: Prisma.StockOutItemUncheckedUpdateManyWithoutItemNestedInput
   stockInItems?: Prisma.StockInItemUncheckedUpdateManyWithoutItemNestedInput
+  stockCheckpoints?: Prisma.StockCheckpointUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateManyInput = {
@@ -440,6 +447,20 @@ export type ItemUpdateOneRequiredWithoutStockInItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ItemUpdateToOneWithWhereWithoutStockInItemsInput, Prisma.ItemUpdateWithoutStockInItemsInput>, Prisma.ItemUncheckedUpdateWithoutStockInItemsInput>
 }
 
+export type ItemCreateNestedOneWithoutStockCheckpointsInput = {
+  create?: Prisma.XOR<Prisma.ItemCreateWithoutStockCheckpointsInput, Prisma.ItemUncheckedCreateWithoutStockCheckpointsInput>
+  connectOrCreate?: Prisma.ItemCreateOrConnectWithoutStockCheckpointsInput
+  connect?: Prisma.ItemWhereUniqueInput
+}
+
+export type ItemUpdateOneRequiredWithoutStockCheckpointsNestedInput = {
+  create?: Prisma.XOR<Prisma.ItemCreateWithoutStockCheckpointsInput, Prisma.ItemUncheckedCreateWithoutStockCheckpointsInput>
+  connectOrCreate?: Prisma.ItemCreateOrConnectWithoutStockCheckpointsInput
+  upsert?: Prisma.ItemUpsertWithoutStockCheckpointsInput
+  connect?: Prisma.ItemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ItemUpdateToOneWithWhereWithoutStockCheckpointsInput, Prisma.ItemUpdateWithoutStockCheckpointsInput>, Prisma.ItemUncheckedUpdateWithoutStockCheckpointsInput>
+}
+
 export type ItemCreateWithoutStockOutItemsInput = {
   id?: string
   sku: string
@@ -449,6 +470,7 @@ export type ItemCreateWithoutStockOutItemsInput = {
   status?: $Enums.status
   isDeleted?: boolean
   stockInItems?: Prisma.StockInItemCreateNestedManyWithoutItemInput
+  stockCheckpoints?: Prisma.StockCheckpointCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutStockOutItemsInput = {
@@ -460,6 +482,7 @@ export type ItemUncheckedCreateWithoutStockOutItemsInput = {
   status?: $Enums.status
   isDeleted?: boolean
   stockInItems?: Prisma.StockInItemUncheckedCreateNestedManyWithoutItemInput
+  stockCheckpoints?: Prisma.StockCheckpointUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutStockOutItemsInput = {
@@ -487,6 +510,7 @@ export type ItemUpdateWithoutStockOutItemsInput = {
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stockInItems?: Prisma.StockInItemUpdateManyWithoutItemNestedInput
+  stockCheckpoints?: Prisma.StockCheckpointUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutStockOutItemsInput = {
@@ -498,6 +522,7 @@ export type ItemUncheckedUpdateWithoutStockOutItemsInput = {
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stockInItems?: Prisma.StockInItemUncheckedUpdateManyWithoutItemNestedInput
+  stockCheckpoints?: Prisma.StockCheckpointUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutStockInItemsInput = {
@@ -509,6 +534,7 @@ export type ItemCreateWithoutStockInItemsInput = {
   status?: $Enums.status
   isDeleted?: boolean
   stockOutItems?: Prisma.StockOutItemCreateNestedManyWithoutItemInput
+  stockCheckpoints?: Prisma.StockCheckpointCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutStockInItemsInput = {
@@ -520,6 +546,7 @@ export type ItemUncheckedCreateWithoutStockInItemsInput = {
   status?: $Enums.status
   isDeleted?: boolean
   stockOutItems?: Prisma.StockOutItemUncheckedCreateNestedManyWithoutItemInput
+  stockCheckpoints?: Prisma.StockCheckpointUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutStockInItemsInput = {
@@ -547,6 +574,7 @@ export type ItemUpdateWithoutStockInItemsInput = {
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stockOutItems?: Prisma.StockOutItemUpdateManyWithoutItemNestedInput
+  stockCheckpoints?: Prisma.StockCheckpointUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutStockInItemsInput = {
@@ -558,6 +586,71 @@ export type ItemUncheckedUpdateWithoutStockInItemsInput = {
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stockOutItems?: Prisma.StockOutItemUncheckedUpdateManyWithoutItemNestedInput
+  stockCheckpoints?: Prisma.StockCheckpointUncheckedUpdateManyWithoutItemNestedInput
+}
+
+export type ItemCreateWithoutStockCheckpointsInput = {
+  id?: string
+  sku: string
+  name: string
+  unit: string
+  stock?: number
+  status?: $Enums.status
+  isDeleted?: boolean
+  stockOutItems?: Prisma.StockOutItemCreateNestedManyWithoutItemInput
+  stockInItems?: Prisma.StockInItemCreateNestedManyWithoutItemInput
+}
+
+export type ItemUncheckedCreateWithoutStockCheckpointsInput = {
+  id?: string
+  sku: string
+  name: string
+  unit: string
+  stock?: number
+  status?: $Enums.status
+  isDeleted?: boolean
+  stockOutItems?: Prisma.StockOutItemUncheckedCreateNestedManyWithoutItemInput
+  stockInItems?: Prisma.StockInItemUncheckedCreateNestedManyWithoutItemInput
+}
+
+export type ItemCreateOrConnectWithoutStockCheckpointsInput = {
+  where: Prisma.ItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.ItemCreateWithoutStockCheckpointsInput, Prisma.ItemUncheckedCreateWithoutStockCheckpointsInput>
+}
+
+export type ItemUpsertWithoutStockCheckpointsInput = {
+  update: Prisma.XOR<Prisma.ItemUpdateWithoutStockCheckpointsInput, Prisma.ItemUncheckedUpdateWithoutStockCheckpointsInput>
+  create: Prisma.XOR<Prisma.ItemCreateWithoutStockCheckpointsInput, Prisma.ItemUncheckedCreateWithoutStockCheckpointsInput>
+  where?: Prisma.ItemWhereInput
+}
+
+export type ItemUpdateToOneWithWhereWithoutStockCheckpointsInput = {
+  where?: Prisma.ItemWhereInput
+  data: Prisma.XOR<Prisma.ItemUpdateWithoutStockCheckpointsInput, Prisma.ItemUncheckedUpdateWithoutStockCheckpointsInput>
+}
+
+export type ItemUpdateWithoutStockCheckpointsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stockOutItems?: Prisma.StockOutItemUpdateManyWithoutItemNestedInput
+  stockInItems?: Prisma.StockInItemUpdateManyWithoutItemNestedInput
+}
+
+export type ItemUncheckedUpdateWithoutStockCheckpointsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stockOutItems?: Prisma.StockOutItemUncheckedUpdateManyWithoutItemNestedInput
+  stockInItems?: Prisma.StockInItemUncheckedUpdateManyWithoutItemNestedInput
 }
 
 
@@ -568,11 +661,13 @@ export type ItemUncheckedUpdateWithoutStockInItemsInput = {
 export type ItemCountOutputType = {
   stockOutItems: number
   stockInItems: number
+  stockCheckpoints: number
 }
 
 export type ItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   stockOutItems?: boolean | ItemCountOutputTypeCountStockOutItemsArgs
   stockInItems?: boolean | ItemCountOutputTypeCountStockInItemsArgs
+  stockCheckpoints?: boolean | ItemCountOutputTypeCountStockCheckpointsArgs
 }
 
 /**
@@ -599,6 +694,13 @@ export type ItemCountOutputTypeCountStockInItemsArgs<ExtArgs extends runtime.Typ
   where?: Prisma.StockInItemWhereInput
 }
 
+/**
+ * ItemCountOutputType without action
+ */
+export type ItemCountOutputTypeCountStockCheckpointsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockCheckpointWhereInput
+}
+
 
 export type ItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -610,6 +712,7 @@ export type ItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   isDeleted?: boolean
   stockOutItems?: boolean | Prisma.Item$stockOutItemsArgs<ExtArgs>
   stockInItems?: boolean | Prisma.Item$stockInItemsArgs<ExtArgs>
+  stockCheckpoints?: boolean | Prisma.Item$stockCheckpointsArgs<ExtArgs>
   _count?: boolean | Prisma.ItemCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["item"]>
 
@@ -647,6 +750,7 @@ export type ItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = run
 export type ItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   stockOutItems?: boolean | Prisma.Item$stockOutItemsArgs<ExtArgs>
   stockInItems?: boolean | Prisma.Item$stockInItemsArgs<ExtArgs>
+  stockCheckpoints?: boolean | Prisma.Item$stockCheckpointsArgs<ExtArgs>
   _count?: boolean | Prisma.ItemCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -657,6 +761,7 @@ export type $ItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     stockOutItems: Prisma.$StockOutItemPayload<ExtArgs>[]
     stockInItems: Prisma.$StockInItemPayload<ExtArgs>[]
+    stockCheckpoints: Prisma.$StockCheckpointPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1062,6 +1167,7 @@ export interface Prisma__ItemClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   stockOutItems<T extends Prisma.Item$stockOutItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Item$stockOutItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockOutItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   stockInItems<T extends Prisma.Item$stockInItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Item$stockInItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockInItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockCheckpoints<T extends Prisma.Item$stockCheckpointsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Item$stockCheckpointsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockCheckpointPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1536,6 +1642,30 @@ export type Item$stockInItemsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.StockInItemScalarFieldEnum | Prisma.StockInItemScalarFieldEnum[]
+}
+
+/**
+ * Item.stockCheckpoints
+ */
+export type Item$stockCheckpointsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockCheckpoint
+   */
+  select?: Prisma.StockCheckpointSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockCheckpoint
+   */
+  omit?: Prisma.StockCheckpointOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockCheckpointInclude<ExtArgs> | null
+  where?: Prisma.StockCheckpointWhereInput
+  orderBy?: Prisma.StockCheckpointOrderByWithRelationInput | Prisma.StockCheckpointOrderByWithRelationInput[]
+  cursor?: Prisma.StockCheckpointWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockCheckpointScalarFieldEnum | Prisma.StockCheckpointScalarFieldEnum[]
 }
 
 /**

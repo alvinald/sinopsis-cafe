@@ -98,9 +98,9 @@ export function CardRequest({
                 status,
                 "Konfirmasi Stock-out",
                 status === "SENT"
-                  ? "Apakah Anda yakin ingin menerima stock-out ini? Stok item akan berkurang."
-                  : "Apakah Anda yakin ingin mengirim stock-out ini?",
-                status === "SENT" ? "Ya, terima" : "Ya, kirim",
+                  ? "Apakah Anda yakin ingin mengirim stock-out ini?"
+                  : "Apakah Anda yakin ingin menerima stock-out ini? Stok item akan berkurang.",
+                status === "SENT" ? "Ya, kirim" : "Ya, terima",
               )
             }
           ></CardAction>

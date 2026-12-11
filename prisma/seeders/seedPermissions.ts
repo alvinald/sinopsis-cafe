@@ -51,6 +51,31 @@ export async function seedPermissions(prisma: PrismaClient) {
   });
 
   permissionCreate.push({
+    resource: "STOCKIN",
+    action: "CREATE",
+  });
+
+  permissionCreate.push({
+    resource: "STOCKIN",
+    action: "UPDATE",
+  });
+
+  permissionCreate.push({
+    resource: "STOCKIN",
+    action: "DELETE",
+  });
+
+  permissionCreate.push({
+    resource: "STOCKIN",
+    action: "RECEIVED",
+  });
+
+  permissionCreate.push({
+    resource: "STOCKOUT",
+    action: "VIEW",
+  });
+
+  permissionCreate.push({
     resource: "STOCKOUT",
     action: "CREATE",
   });
@@ -88,6 +113,16 @@ export async function seedPermissions(prisma: PrismaClient) {
   permissionCreate.push({
     resource: "ITEM",
     action: "DELETE",
+  });
+
+  permissionCreate.push({
+    resource: "STOCKREPORT",
+    action: "VIEW",
+  });
+
+  permissionCreate.push({
+    resource: "STOCKREPORT",
+    action: "UPDATE",
   });
 
   // Insert ke database menggunakan createMany dengan skipDuplicates (aman untuk @@unique([sku]))

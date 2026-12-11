@@ -34,65 +34,25 @@ export async function PUT(
   const now = new Date();
 
   try {
-    const updatedStatus = await prisma.$transaction(async (tx) => {
-      const current = await tx.stockOut.findUnique({
-        where: { id },
-        include: {
-          items: {
-            select: {
-              itemId: true,
-              qty: true,
-            },
-          },
-        },
-      });
-
-      if (!current) {
-        throw new Error(NOT_FOUND);
-      }
-
-      if (status === "RECEIVED" && current.status !== "RECEIVED") {
-        for (const line of current.items) {
-          const item = await tx.item.findUnique({
-            where: { id: line.itemId },
-            select: { stock: true },
-          });
-
-          if (!item || item.stock < line.qty) {
-            throw new Error(INSUFFICIENT_STOCK);
-          }
-
-          await tx.item.update({
-            where: { id: line.itemId },
-            data: {
-              stock: {
-                decrement: line.qty,
-              },
-            },
-          });
-        }
-      }
-
-      return tx.stockOut.update({
-        where: { id },
-        data: {
-          status,
-          ...(status === "SENT" && {
-            sentById: session.user.id,
-            sentAt: now,
-          }),
-          ...(status === "RECEIVED" && {
-            receivedById: session.user.id,
-            receivedAt: now,
-          }),
-          ...(status === "CANCELLED" && {
-            cancelledById: session.user.id,
-          }),
-        },
-      });
+    const stockOut = await prisma.stockOut.update({
+      where: { id },
+      data: {
+        status,
+        ...(status === "SENT" && {
+          sentById: session.user.id,
+          sentAt: now,
+        }),
+        ...(status === "RECEIVED" && {
+          receivedById: session.user.id,
+          receivedAt: now,
+        }),
+        ...(status === "CANCELLED" && {
+          cancelledById: session.user.id,
+        }),
+      },
     });
 
-    return NextResponse.json(updatedStatus);
+    return NextResponse.json(stockOut);
   } catch (error) {
     if (error instanceof Error && error.message === NOT_FOUND) {
       return NextResponse.json(

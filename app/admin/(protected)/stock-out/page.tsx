@@ -257,15 +257,24 @@ export default function StockOutPage() {
       "CANCELLED",
     ];
 
+    const periodLabel =
+      dateRange.from && dateRange.to
+        ? `Periode: ${format(parseISO(dateRange.from), "dd MMM yyyy")} - ${format(parseISO(dateRange.to), "dd MMM yyyy")}`
+        : "Periode: Semua tanggal";
+
     exportToExcel({
       fileName: `stock-out_${dateRange.from || "all"}_${dateRange.to || "all"}`,
       sheets: statusOrder.map((status) => ({
         sheetName: STATUS_META[status].label,
+        title: `Barang Keluar - ${STATUS_META[status].label}`,
+        subtitle: periodLabel,
         data: rowsByStatus[status],
         columns: columns.map((column) => ({
           header: column.header,
           key: column.key,
           width: column.width,
+          align: column.key === "qty" ? "right" : column.key === "no" ? "center" : "left",
+          format: column.key === "qty" ? "number" : undefined,
         })),
       })),
     });
@@ -322,8 +331,7 @@ export default function StockOutPage() {
 
     setActionLoading(true);
     try {
-      const nextStatus: StockOutStatus =
-        confirmMove.status === "PENDING" ? "SENT" : "RECEIVED";
+      const nextStatus: StockOutStatus = confirmMove.status;
       const body: UpdateStockOutStatusSchema = { status: nextStatus };
 
       const response = await fetch(`/api/stock-out/${confirmMove.id}`, {

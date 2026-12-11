@@ -181,22 +181,29 @@ export default function StockInPage() {
       });
     });
 
+    const periodLabel =
+      dateRange.from && dateRange.to
+        ? `Periode: ${format(parseISO(dateRange.from), "dd MMM yyyy")} - ${format(parseISO(dateRange.to), "dd MMM yyyy")}`
+        : "Periode: Semua tanggal";
+
     exportToExcel({
       fileName: `stock-in_${dateRange.from || "all"}_${dateRange.to || "all"}`,
       sheets: [
         {
           sheetName: "Barang Masuk",
+          title: "Barang Masuk",
+          subtitle: periodLabel,
           data: rows,
           columns: [
-            { header: "No", key: "no", width: 6 },
+            { header: "No", key: "no", width: 6, align: "center" },
             { header: "Nomor", key: "nomor", width: 22 },
             { header: "Tanggal Diterima", key: "tanggalMasuk", width: 20 },
-            { header: "Status", key: "status", width: 12 },
+            { header: "Status", key: "status", width: 12, align: "center" },
             { header: "Dibuat Oleh", key: "dibuatOleh", width: 20 },
             { header: "Catatan", key: "catatan", width: 30 },
             { header: "Item", key: "item", width: 28 },
-            { header: "Qty", key: "qty", width: 8 },
-            { header: "Satuan", key: "satuan", width: 10 },
+            { header: "Qty", key: "qty", width: 8, align: "right", format: "number" },
+            { header: "Satuan", key: "satuan", width: 10, align: "center" },
           ],
         },
       ],

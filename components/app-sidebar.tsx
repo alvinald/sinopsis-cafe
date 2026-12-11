@@ -43,6 +43,10 @@ const data = {
           title: "Stock Out",
           url: "/admin/stock-out",
         },
+        {
+          title: "Laporan Stok",
+          url: "/admin/stock-report",
+        },
       ],
     },
     {

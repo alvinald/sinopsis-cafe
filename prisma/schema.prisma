@@ -213,8 +213,9 @@ model Item {
 
   isDeleted Boolean @default(false) @map("is_deleted")
 
-  stockOutItems StockOutItem[]
-  stockInItems  StockInItem[]
+  stockOutItems    StockOutItem[]
+  stockInItems     StockInItem[]
+  stockCheckpoints StockCheckpoint[]
 
   @@map("items")
 }
@@ -294,4 +295,22 @@ model StockInItem {
 
   @@unique([stockInId, itemId])
   @@map("stock_in_items")
+}
+
+model StockCheckpoint {
+  id           String   @id @default(dbgenerated("gen_random_uuid()::text"))
+  itemId       String   @map("item_id")
+  date         String
+  openingStock Int      @map("opening_stock")
+  stockIn      Int      @map("stock_in")
+  stockOut     Int      @map("stock_out")
+  closingStock Int      @map("closing_stock")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  item Item @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@unique([itemId, date])
+  @@index([date])
+  @@map("stock_checkpoints")
 }

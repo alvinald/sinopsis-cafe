@@ -25,7 +25,7 @@ async function main() {
   // await seedSchedules(prisma);
   // await seedItems(prisma);
   // await seedStockOut(prisma);
-  // await seedPermissions(prisma);
+  await seedPermissions(prisma);
   // await seedJobTitle(prisma);
 
   console.log("\n✨ Semua seeder berhasil dijalankan!");

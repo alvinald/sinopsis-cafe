@@ -121,52 +121,19 @@ export async function PUT(
   const now = new Date();
 
   try {
-    const stockIn = await prisma.$transaction(async (tx) => {
-      const existing = await tx.stockIn.findUniqueOrThrow({
-        where: {
-          id,
-        },
-        include: {
-          items: true,
-        },
-      });
-
-      if (existing.status !== "PENDING") {
-        throw new StockInNotPendingError();
-      }
-
-      if (status === "RECEIVED") {
-        for (const item of existing.items) {
-          await tx.item.update({
-            where: {
-              id: item.itemId,
-            },
-            data: {
-              stock: {
-                increment: item.qty,
-              },
-            },
-          });
-        }
-      }
-
-      return tx.stockIn.update({
-        where: {
-          id,
-        },
-        data:
-          status === "RECEIVED"
-            ? {
-                status,
-                receivedAt: now,
-              }
-            : {
-                status,
-                cancelledAt: now,
-                cancelledById: session.user.id,
-              },
-        include: stockInInclude,
-      });
+    const stockIn = await prisma.stockIn.update({
+      where: { id },
+      data: {
+        status,
+        ...(status === "RECEIVED" && {
+          receivedAt: now,
+        }),
+        ...(status === "CANCELLED" && {
+          cancelledById: session.user.id,
+          cancelledAt: now,
+        }),
+      },
+      include: stockInInclude,
     });
 
     return NextResponse.json(stockIn);

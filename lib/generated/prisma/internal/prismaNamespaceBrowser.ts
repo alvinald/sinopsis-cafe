@@ -66,7 +66,8 @@ export const ModelName = {
   StockOut: 'StockOut',
   StockOutItem: 'StockOutItem',
   StockIn: 'StockIn',
-  StockInItem: 'StockInItem'
+  StockInItem: 'StockInItem',
+  StockCheckpoint: 'StockCheckpoint'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -282,6 +283,21 @@ export const StockInItemScalarFieldEnum = {
 } as const
 
 export type StockInItemScalarFieldEnum = (typeof StockInItemScalarFieldEnum)[keyof typeof StockInItemScalarFieldEnum]
+
+
+export const StockCheckpointScalarFieldEnum = {
+  id: 'id',
+  itemId: 'itemId',
+  date: 'date',
+  openingStock: 'openingStock',
+  stockIn: 'stockIn',
+  stockOut: 'stockOut',
+  closingStock: 'closingStock',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StockCheckpointScalarFieldEnum = (typeof StockCheckpointScalarFieldEnum)[keyof typeof StockCheckpointScalarFieldEnum]
 
 
 export const SortOrder = {

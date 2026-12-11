@@ -412,7 +412,8 @@ export const ModelName = {
   StockOut: 'StockOut',
   StockOutItem: 'StockOutItem',
   StockIn: 'StockIn',
-  StockInItem: 'StockInItem'
+  StockInItem: 'StockInItem',
+  StockCheckpoint: 'StockCheckpoint'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -428,7 +429,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "role" | "permission" | "rolePermission" | "user" | "session" | "account" | "verification" | "jobTitle" | "department" | "shiftSchedule" | "shiftType" | "item" | "stockOut" | "stockOutItem" | "stockIn" | "stockInItem"
+    modelProps: "role" | "permission" | "rolePermission" | "user" | "session" | "account" | "verification" | "jobTitle" | "department" | "shiftSchedule" | "shiftType" | "item" | "stockOut" | "stockOutItem" | "stockIn" | "stockInItem" | "stockCheckpoint"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1616,6 +1617,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    StockCheckpoint: {
+      payload: Prisma.$StockCheckpointPayload<ExtArgs>
+      fields: Prisma.StockCheckpointFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StockCheckpointFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockCheckpointPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StockCheckpointFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockCheckpointPayload>
+        }
+        findFirst: {
+          args: Prisma.StockCheckpointFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockCheckpointPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StockCheckpointFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockCheckpointPayload>
+        }
+        findMany: {
+          args: Prisma.StockCheckpointFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockCheckpointPayload>[]
+        }
+        create: {
+          args: Prisma.StockCheckpointCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockCheckpointPayload>
+        }
+        createMany: {
+          args: Prisma.StockCheckpointCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StockCheckpointCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockCheckpointPayload>[]
+        }
+        delete: {
+          args: Prisma.StockCheckpointDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockCheckpointPayload>
+        }
+        update: {
+          args: Prisma.StockCheckpointUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockCheckpointPayload>
+        }
+        deleteMany: {
+          args: Prisma.StockCheckpointDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StockCheckpointUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StockCheckpointUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockCheckpointPayload>[]
+        }
+        upsert: {
+          args: Prisma.StockCheckpointUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockCheckpointPayload>
+        }
+        aggregate: {
+          args: Prisma.StockCheckpointAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStockCheckpoint>
+        }
+        groupBy: {
+          args: Prisma.StockCheckpointGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StockCheckpointGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StockCheckpointCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StockCheckpointCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1852,6 +1927,21 @@ export const StockInItemScalarFieldEnum = {
 } as const
 
 export type StockInItemScalarFieldEnum = (typeof StockInItemScalarFieldEnum)[keyof typeof StockInItemScalarFieldEnum]
+
+
+export const StockCheckpointScalarFieldEnum = {
+  id: 'id',
+  itemId: 'itemId',
+  date: 'date',
+  openingStock: 'openingStock',
+  stockIn: 'stockIn',
+  stockOut: 'stockOut',
+  closingStock: 'closingStock',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StockCheckpointScalarFieldEnum = (typeof StockCheckpointScalarFieldEnum)[keyof typeof StockCheckpointScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2169,6 +2259,7 @@ export type GlobalOmitConfig = {
   stockOutItem?: Prisma.StockOutItemOmit
   stockIn?: Prisma.StockInOmit
   stockInItem?: Prisma.StockInItemOmit
+  stockCheckpoint?: Prisma.StockCheckpointOmit
 }
 
 /* Types for Logging */

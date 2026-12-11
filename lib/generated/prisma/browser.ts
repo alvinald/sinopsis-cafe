@@ -97,3 +97,8 @@ export type StockIn = Prisma.StockInModel
  * 
  */
 export type StockInItem = Prisma.StockInItemModel
+/**
+ * Model StockCheckpoint
+ * 
+ */
+export type StockCheckpoint = Prisma.StockCheckpointModel

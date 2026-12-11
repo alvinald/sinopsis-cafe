@@ -11,6 +11,8 @@ import {
   UpdateItemRequestSchema,
 } from "@/lib/types/item-types";
 import { validationError } from "@/lib/validation";
+import { getStockReportByDateRange } from "@/lib/stock-checkpoint";
+import { format, subDays } from "date-fns";
 
 export async function GET(request: NextRequest) {
   const guard = await requireChangedPassword(request);
@@ -22,11 +24,13 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const items = await prisma.item.findMany({
-      where: { isDeleted: false },
-      orderBy: { id: "asc" },
-    });
-
+    const startDate = format(subDays(new Date(), 1), "yyyy-MM-dd");
+    const endDate = format(new Date(), "yyyy-MM-dd");
+    const rawItems = await getStockReportByDateRange(startDate, endDate, true);
+    const items = rawItems.map(({ closingStock, ...rest }) => ({
+      ...rest,
+      stock: closingStock,
+    }));
     return NextResponse.json(items);
   } catch (error) {
     console.error("Error fetching item:", error);
@@ -165,9 +169,9 @@ export async function DELETE(request: NextRequest) {
     return NextResponse.json({ error: "Harap login ulang" }, { status: 401 });
   }
 
-  const body = (await request.json().catch(() => null)) as
-    | { id?: unknown }
-    | null;
+  const body = (await request.json().catch(() => null)) as {
+    id?: unknown;
+  } | null;
   const parsed = DeleteItemRequestSchema.safeParse({ id: body?.id });
 
   if (!parsed.success) {
