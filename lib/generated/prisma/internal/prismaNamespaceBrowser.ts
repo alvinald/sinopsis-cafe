@@ -224,7 +224,6 @@ export const ItemScalarFieldEnum = {
   sku: 'sku',
   name: 'name',
   unit: 'unit',
-  stock: 'stock',
   status: 'status',
   isDeleted: 'isDeleted'
 } as const

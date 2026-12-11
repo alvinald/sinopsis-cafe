@@ -208,7 +208,6 @@ model Item {
   sku    String @unique
   name   String
   unit   String // pcs, box, kg, dst
-  stock  Int    @default(0)
   status status @default(ACTIVE)
 
   isDeleted Boolean @default(false) @map("is_deleted")

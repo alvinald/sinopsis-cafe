@@ -20,18 +20,8 @@ export type ItemModel = runtime.Types.Result.DefaultSelection<Prisma.$ItemPayloa
 
 export type AggregateItem = {
   _count: ItemCountAggregateOutputType | null
-  _avg: ItemAvgAggregateOutputType | null
-  _sum: ItemSumAggregateOutputType | null
   _min: ItemMinAggregateOutputType | null
   _max: ItemMaxAggregateOutputType | null
-}
-
-export type ItemAvgAggregateOutputType = {
-  stock: number | null
-}
-
-export type ItemSumAggregateOutputType = {
-  stock: number | null
 }
 
 export type ItemMinAggregateOutputType = {
@@ -39,7 +29,6 @@ export type ItemMinAggregateOutputType = {
   sku: string | null
   name: string | null
   unit: string | null
-  stock: number | null
   status: $Enums.status | null
   isDeleted: boolean | null
 }
@@ -49,7 +38,6 @@ export type ItemMaxAggregateOutputType = {
   sku: string | null
   name: string | null
   unit: string | null
-  stock: number | null
   status: $Enums.status | null
   isDeleted: boolean | null
 }
@@ -59,27 +47,17 @@ export type ItemCountAggregateOutputType = {
   sku: number
   name: number
   unit: number
-  stock: number
   status: number
   isDeleted: number
   _all: number
 }
 
 
-export type ItemAvgAggregateInputType = {
-  stock?: true
-}
-
-export type ItemSumAggregateInputType = {
-  stock?: true
-}
-
 export type ItemMinAggregateInputType = {
   id?: true
   sku?: true
   name?: true
   unit?: true
-  stock?: true
   status?: true
   isDeleted?: true
 }
@@ -89,7 +67,6 @@ export type ItemMaxAggregateInputType = {
   sku?: true
   name?: true
   unit?: true
-  stock?: true
   status?: true
   isDeleted?: true
 }
@@ -99,7 +76,6 @@ export type ItemCountAggregateInputType = {
   sku?: true
   name?: true
   unit?: true
-  stock?: true
   status?: true
   isDeleted?: true
   _all?: true
@@ -143,18 +119,6 @@ export type ItemAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: ItemAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: ItemSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: ItemMinAggregateInputType
@@ -185,8 +149,6 @@ export type ItemGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   _count?: ItemCountAggregateInputType | true
-  _avg?: ItemAvgAggregateInputType
-  _sum?: ItemSumAggregateInputType
   _min?: ItemMinAggregateInputType
   _max?: ItemMaxAggregateInputType
 }
@@ -196,12 +158,9 @@ export type ItemGroupByOutputType = {
   sku: string
   name: string
   unit: string
-  stock: number
   status: $Enums.status
   isDeleted: boolean
   _count: ItemCountAggregateOutputType | null
-  _avg: ItemAvgAggregateOutputType | null
-  _sum: ItemSumAggregateOutputType | null
   _min: ItemMinAggregateOutputType | null
   _max: ItemMaxAggregateOutputType | null
 }
@@ -229,7 +188,6 @@ export type ItemWhereInput = {
   sku?: Prisma.StringFilter<"Item"> | string
   name?: Prisma.StringFilter<"Item"> | string
   unit?: Prisma.StringFilter<"Item"> | string
-  stock?: Prisma.IntFilter<"Item"> | number
   status?: Prisma.EnumstatusFilter<"Item"> | $Enums.status
   isDeleted?: Prisma.BoolFilter<"Item"> | boolean
   stockOutItems?: Prisma.StockOutItemListRelationFilter
@@ -242,7 +200,6 @@ export type ItemOrderByWithRelationInput = {
   sku?: Prisma.SortOrder
   name?: Prisma.SortOrder
   unit?: Prisma.SortOrder
-  stock?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
   stockOutItems?: Prisma.StockOutItemOrderByRelationAggregateInput
@@ -258,7 +215,6 @@ export type ItemWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ItemWhereInput | Prisma.ItemWhereInput[]
   name?: Prisma.StringFilter<"Item"> | string
   unit?: Prisma.StringFilter<"Item"> | string
-  stock?: Prisma.IntFilter<"Item"> | number
   status?: Prisma.EnumstatusFilter<"Item"> | $Enums.status
   isDeleted?: Prisma.BoolFilter<"Item"> | boolean
   stockOutItems?: Prisma.StockOutItemListRelationFilter
@@ -271,14 +227,11 @@ export type ItemOrderByWithAggregationInput = {
   sku?: Prisma.SortOrder
   name?: Prisma.SortOrder
   unit?: Prisma.SortOrder
-  stock?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
   _count?: Prisma.ItemCountOrderByAggregateInput
-  _avg?: Prisma.ItemAvgOrderByAggregateInput
   _max?: Prisma.ItemMaxOrderByAggregateInput
   _min?: Prisma.ItemMinOrderByAggregateInput
-  _sum?: Prisma.ItemSumOrderByAggregateInput
 }
 
 export type ItemScalarWhereWithAggregatesInput = {
@@ -289,7 +242,6 @@ export type ItemScalarWhereWithAggregatesInput = {
   sku?: Prisma.StringWithAggregatesFilter<"Item"> | string
   name?: Prisma.StringWithAggregatesFilter<"Item"> | string
   unit?: Prisma.StringWithAggregatesFilter<"Item"> | string
-  stock?: Prisma.IntWithAggregatesFilter<"Item"> | number
   status?: Prisma.EnumstatusWithAggregatesFilter<"Item"> | $Enums.status
   isDeleted?: Prisma.BoolWithAggregatesFilter<"Item"> | boolean
 }
@@ -299,7 +251,6 @@ export type ItemCreateInput = {
   sku: string
   name: string
   unit: string
-  stock?: number
   status?: $Enums.status
   isDeleted?: boolean
   stockOutItems?: Prisma.StockOutItemCreateNestedManyWithoutItemInput
@@ -312,7 +263,6 @@ export type ItemUncheckedCreateInput = {
   sku: string
   name: string
   unit: string
-  stock?: number
   status?: $Enums.status
   isDeleted?: boolean
   stockOutItems?: Prisma.StockOutItemUncheckedCreateNestedManyWithoutItemInput
@@ -325,7 +275,6 @@ export type ItemUpdateInput = {
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
-  stock?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stockOutItems?: Prisma.StockOutItemUpdateManyWithoutItemNestedInput
@@ -338,7 +287,6 @@ export type ItemUncheckedUpdateInput = {
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
-  stock?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stockOutItems?: Prisma.StockOutItemUncheckedUpdateManyWithoutItemNestedInput
@@ -351,7 +299,6 @@ export type ItemCreateManyInput = {
   sku: string
   name: string
   unit: string
-  stock?: number
   status?: $Enums.status
   isDeleted?: boolean
 }
@@ -361,7 +308,6 @@ export type ItemUpdateManyMutationInput = {
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
-  stock?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
@@ -371,7 +317,6 @@ export type ItemUncheckedUpdateManyInput = {
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
-  stock?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
@@ -381,13 +326,8 @@ export type ItemCountOrderByAggregateInput = {
   sku?: Prisma.SortOrder
   name?: Prisma.SortOrder
   unit?: Prisma.SortOrder
-  stock?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
-}
-
-export type ItemAvgOrderByAggregateInput = {
-  stock?: Prisma.SortOrder
 }
 
 export type ItemMaxOrderByAggregateInput = {
@@ -395,7 +335,6 @@ export type ItemMaxOrderByAggregateInput = {
   sku?: Prisma.SortOrder
   name?: Prisma.SortOrder
   unit?: Prisma.SortOrder
-  stock?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
 }
@@ -405,13 +344,8 @@ export type ItemMinOrderByAggregateInput = {
   sku?: Prisma.SortOrder
   name?: Prisma.SortOrder
   unit?: Prisma.SortOrder
-  stock?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
-}
-
-export type ItemSumOrderByAggregateInput = {
-  stock?: Prisma.SortOrder
 }
 
 export type ItemScalarRelationFilter = {
@@ -466,7 +400,6 @@ export type ItemCreateWithoutStockOutItemsInput = {
   sku: string
   name: string
   unit: string
-  stock?: number
   status?: $Enums.status
   isDeleted?: boolean
   stockInItems?: Prisma.StockInItemCreateNestedManyWithoutItemInput
@@ -478,7 +411,6 @@ export type ItemUncheckedCreateWithoutStockOutItemsInput = {
   sku: string
   name: string
   unit: string
-  stock?: number
   status?: $Enums.status
   isDeleted?: boolean
   stockInItems?: Prisma.StockInItemUncheckedCreateNestedManyWithoutItemInput
@@ -506,7 +438,6 @@ export type ItemUpdateWithoutStockOutItemsInput = {
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
-  stock?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stockInItems?: Prisma.StockInItemUpdateManyWithoutItemNestedInput
@@ -518,7 +449,6 @@ export type ItemUncheckedUpdateWithoutStockOutItemsInput = {
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
-  stock?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stockInItems?: Prisma.StockInItemUncheckedUpdateManyWithoutItemNestedInput
@@ -530,7 +460,6 @@ export type ItemCreateWithoutStockInItemsInput = {
   sku: string
   name: string
   unit: string
-  stock?: number
   status?: $Enums.status
   isDeleted?: boolean
   stockOutItems?: Prisma.StockOutItemCreateNestedManyWithoutItemInput
@@ -542,7 +471,6 @@ export type ItemUncheckedCreateWithoutStockInItemsInput = {
   sku: string
   name: string
   unit: string
-  stock?: number
   status?: $Enums.status
   isDeleted?: boolean
   stockOutItems?: Prisma.StockOutItemUncheckedCreateNestedManyWithoutItemInput
@@ -570,7 +498,6 @@ export type ItemUpdateWithoutStockInItemsInput = {
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
-  stock?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stockOutItems?: Prisma.StockOutItemUpdateManyWithoutItemNestedInput
@@ -582,7 +509,6 @@ export type ItemUncheckedUpdateWithoutStockInItemsInput = {
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
-  stock?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stockOutItems?: Prisma.StockOutItemUncheckedUpdateManyWithoutItemNestedInput
@@ -594,7 +520,6 @@ export type ItemCreateWithoutStockCheckpointsInput = {
   sku: string
   name: string
   unit: string
-  stock?: number
   status?: $Enums.status
   isDeleted?: boolean
   stockOutItems?: Prisma.StockOutItemCreateNestedManyWithoutItemInput
@@ -606,7 +531,6 @@ export type ItemUncheckedCreateWithoutStockCheckpointsInput = {
   sku: string
   name: string
   unit: string
-  stock?: number
   status?: $Enums.status
   isDeleted?: boolean
   stockOutItems?: Prisma.StockOutItemUncheckedCreateNestedManyWithoutItemInput
@@ -634,7 +558,6 @@ export type ItemUpdateWithoutStockCheckpointsInput = {
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
-  stock?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stockOutItems?: Prisma.StockOutItemUpdateManyWithoutItemNestedInput
@@ -646,7 +569,6 @@ export type ItemUncheckedUpdateWithoutStockCheckpointsInput = {
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
-  stock?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stockOutItems?: Prisma.StockOutItemUncheckedUpdateManyWithoutItemNestedInput
@@ -707,7 +629,6 @@ export type ItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   sku?: boolean
   name?: boolean
   unit?: boolean
-  stock?: boolean
   status?: boolean
   isDeleted?: boolean
   stockOutItems?: boolean | Prisma.Item$stockOutItemsArgs<ExtArgs>
@@ -721,7 +642,6 @@ export type ItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   sku?: boolean
   name?: boolean
   unit?: boolean
-  stock?: boolean
   status?: boolean
   isDeleted?: boolean
 }, ExtArgs["result"]["item"]>
@@ -731,7 +651,6 @@ export type ItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   sku?: boolean
   name?: boolean
   unit?: boolean
-  stock?: boolean
   status?: boolean
   isDeleted?: boolean
 }, ExtArgs["result"]["item"]>
@@ -741,12 +660,11 @@ export type ItemSelectScalar = {
   sku?: boolean
   name?: boolean
   unit?: boolean
-  stock?: boolean
   status?: boolean
   isDeleted?: boolean
 }
 
-export type ItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "sku" | "name" | "unit" | "stock" | "status" | "isDeleted", ExtArgs["result"]["item"]>
+export type ItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "sku" | "name" | "unit" | "status" | "isDeleted", ExtArgs["result"]["item"]>
 export type ItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   stockOutItems?: boolean | Prisma.Item$stockOutItemsArgs<ExtArgs>
   stockInItems?: boolean | Prisma.Item$stockInItemsArgs<ExtArgs>
@@ -768,7 +686,6 @@ export type $ItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     sku: string
     name: string
     unit: string
-    stock: number
     status: $Enums.status
     isDeleted: boolean
   }, ExtArgs["result"]["item"]>
@@ -1201,7 +1118,6 @@ export interface ItemFieldRefs {
   readonly sku: Prisma.FieldRef<"Item", 'String'>
   readonly name: Prisma.FieldRef<"Item", 'String'>
   readonly unit: Prisma.FieldRef<"Item", 'String'>
-  readonly stock: Prisma.FieldRef<"Item", 'Int'>
   readonly status: Prisma.FieldRef<"Item", 'status'>
   readonly isDeleted: Prisma.FieldRef<"Item", 'Boolean'>
 }
