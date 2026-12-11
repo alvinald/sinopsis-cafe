@@ -1,10 +1,10 @@
-import Link from "next/link"
-import { Logo } from "@/components/logo"
+import Link from "next/link";
+import { Logo } from "@/components/logo";
 
 const navLinks = [
   { to: "/", label: "Home" },
   { to: "/menu", label: "Menu" },
-]
+];
 
 // Footer tiga kolom: brand, navigasi, dan alamat kafe.
 export function PublicFooter() {
@@ -16,15 +16,15 @@ export function PublicFooter() {
           <div>
             <Logo variant="light" />
             <p className="mt-4 text-sm leading-relaxed text-stone-400">
-              A cozy corner for great coffee, good food, and warm moments. Visit
-              us every day.
+              Tempat nyaman untuk ngopi, menikmati sajian hangat, dan ditemani
+              alunan live musik. Mampir kapan saja, kami buka setiap hari.
             </p>
           </div>
 
           {/* Link navigasi */}
           <div>
             <h3 className="mb-4 text-sm font-semibold uppercase tracking-widest text-stone-300">
-              Navigation
+              Navigasi
             </h3>
             <ul className="space-y-2 text-sm">
               {navLinks.map((link) => (
@@ -43,7 +43,7 @@ export function PublicFooter() {
           {/* Alamat kafe */}
           <div>
             <h3 className="mb-4 text-sm font-semibold uppercase tracking-widest text-stone-300">
-              Visit Us
+              Kunjungi Kami
             </h3>
             <ul className="space-y-2 text-sm text-stone-400">
               <li>Jl. Mawar Luar No.20, RT.9/RW.12, Lagoa, Kec. Koja</li>
@@ -58,5 +58,5 @@ export function PublicFooter() {
         </div>
       </div>
     </footer>
-  )
+  );
 }
