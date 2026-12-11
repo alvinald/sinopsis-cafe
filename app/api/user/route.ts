@@ -1,5 +1,4 @@
 import { requireChangedPassword } from "@/lib/api-password-guard";
-import { id } from "date-fns/locale";
 import {
   CreateUserRequestSchema,
   UpdateUserRequestSchema,
@@ -116,7 +115,6 @@ export async function POST(request: NextRequest) {
           id: userId,
           name: values.name,
           email: values.email,
-          emailVerified: true,
           createdAt: now,
           updatedAt: now,
           jobTitleId: values.jobTitle,
@@ -129,8 +127,6 @@ export async function POST(request: NextRequest) {
         data: {
           id: crypto.randomUUID(),
           userId: user.id,
-          issuer: "local:credential",
-          accountId: user.id,
           providerId: "credential",
           password: hashedPassword,
           createdAt: now,
@@ -213,7 +209,6 @@ export async function PUT(request: NextRequest) {
       data: {
         name: values.name,
         email: values.email,
-        emailVerified: true,
         updatedAt: now,
         jobTitleId: values.jobTitle,
         roleId: values.role,

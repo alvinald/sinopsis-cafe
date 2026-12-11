@@ -21,7 +21,6 @@ export async function seedItems(prisma: PrismaClient) {
       sku: sku,
       name: faker.commerce.productName(),
       unit: faker.helpers.arrayElement(units),
-      stock: faker.number.int({ min: 10, max: 500 }),
       isActive: faker.datatype.boolean({ probability: 0.9 }), // 90% aktif
     });
   }

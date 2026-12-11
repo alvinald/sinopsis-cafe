@@ -28,7 +28,6 @@ export type UserMinAggregateOutputType = {
   id: string | null
   name: string | null
   email: string | null
-  emailVerified: boolean | null
   image: string | null
   status: $Enums.status | null
   isScheduled: boolean | null
@@ -45,7 +44,6 @@ export type UserMaxAggregateOutputType = {
   id: string | null
   name: string | null
   email: string | null
-  emailVerified: boolean | null
   image: string | null
   status: $Enums.status | null
   isScheduled: boolean | null
@@ -62,7 +60,6 @@ export type UserCountAggregateOutputType = {
   id: number
   name: number
   email: number
-  emailVerified: number
   image: number
   status: number
   isScheduled: number
@@ -81,7 +78,6 @@ export type UserMinAggregateInputType = {
   id?: true
   name?: true
   email?: true
-  emailVerified?: true
   image?: true
   status?: true
   isScheduled?: true
@@ -98,7 +94,6 @@ export type UserMaxAggregateInputType = {
   id?: true
   name?: true
   email?: true
-  emailVerified?: true
   image?: true
   status?: true
   isScheduled?: true
@@ -115,7 +110,6 @@ export type UserCountAggregateInputType = {
   id?: true
   name?: true
   email?: true
-  emailVerified?: true
   image?: true
   status?: true
   isScheduled?: true
@@ -205,7 +199,6 @@ export type UserGroupByOutputType = {
   id: string
   name: string
   email: string
-  emailVerified: boolean
   image: string | null
   status: $Enums.status
   isScheduled: boolean
@@ -243,7 +236,6 @@ export type UserWhereInput = {
   id?: Prisma.StringFilter<"User"> | string
   name?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
-  emailVerified?: Prisma.BoolFilter<"User"> | boolean
   image?: Prisma.StringNullableFilter<"User"> | string | null
   status?: Prisma.EnumstatusFilter<"User"> | $Enums.status
   isScheduled?: Prisma.BoolFilter<"User"> | boolean
@@ -256,7 +248,6 @@ export type UserWhereInput = {
   roleId?: Prisma.StringNullableFilter<"User"> | string | null
   jobTitle?: Prisma.XOR<Prisma.JobTitleNullableScalarRelationFilter, Prisma.JobTitleWhereInput> | null
   role?: Prisma.XOR<Prisma.RoleNullableScalarRelationFilter, Prisma.RoleWhereInput> | null
-  sessions?: Prisma.SessionListRelationFilter
   accounts?: Prisma.AccountListRelationFilter
   shiftSchedules?: Prisma.ShiftScheduleListRelationFilter
   createdStockOuts?: Prisma.StockOutListRelationFilter
@@ -271,7 +262,6 @@ export type UserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  emailVerified?: Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   isScheduled?: Prisma.SortOrder
@@ -284,7 +274,6 @@ export type UserOrderByWithRelationInput = {
   roleId?: Prisma.SortOrderInput | Prisma.SortOrder
   jobTitle?: Prisma.JobTitleOrderByWithRelationInput
   role?: Prisma.RoleOrderByWithRelationInput
-  sessions?: Prisma.SessionOrderByRelationAggregateInput
   accounts?: Prisma.AccountOrderByRelationAggregateInput
   shiftSchedules?: Prisma.ShiftScheduleOrderByRelationAggregateInput
   createdStockOuts?: Prisma.StockOutOrderByRelationAggregateInput
@@ -302,7 +291,6 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   name?: Prisma.StringFilter<"User"> | string
-  emailVerified?: Prisma.BoolFilter<"User"> | boolean
   image?: Prisma.StringNullableFilter<"User"> | string | null
   status?: Prisma.EnumstatusFilter<"User"> | $Enums.status
   isScheduled?: Prisma.BoolFilter<"User"> | boolean
@@ -315,7 +303,6 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   roleId?: Prisma.StringNullableFilter<"User"> | string | null
   jobTitle?: Prisma.XOR<Prisma.JobTitleNullableScalarRelationFilter, Prisma.JobTitleWhereInput> | null
   role?: Prisma.XOR<Prisma.RoleNullableScalarRelationFilter, Prisma.RoleWhereInput> | null
-  sessions?: Prisma.SessionListRelationFilter
   accounts?: Prisma.AccountListRelationFilter
   shiftSchedules?: Prisma.ShiftScheduleListRelationFilter
   createdStockOuts?: Prisma.StockOutListRelationFilter
@@ -330,7 +317,6 @@ export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  emailVerified?: Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   isScheduled?: Prisma.SortOrder
@@ -353,7 +339,6 @@ export type UserScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"User"> | string
   name?: Prisma.StringWithAggregatesFilter<"User"> | string
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
-  emailVerified?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   image?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   status?: Prisma.EnumstatusWithAggregatesFilter<"User"> | $Enums.status
   isScheduled?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
@@ -370,7 +355,6 @@ export type UserCreateInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -381,7 +365,6 @@ export type UserCreateInput = {
   isDeleted?: boolean
   jobTitle?: Prisma.JobTitleCreateNestedOneWithoutUsersInput
   role?: Prisma.RoleCreateNestedOneWithoutUsersInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   shiftSchedules?: Prisma.ShiftScheduleCreateNestedManyWithoutUserInput
   createdStockOuts?: Prisma.StockOutCreateNestedManyWithoutCreatedByInput
@@ -396,7 +379,6 @@ export type UserUncheckedCreateInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -407,7 +389,6 @@ export type UserUncheckedCreateInput = {
   isDeleted?: boolean
   jobTitleId?: string | null
   roleId?: string | null
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   shiftSchedules?: Prisma.ShiftScheduleUncheckedCreateNestedManyWithoutUserInput
   createdStockOuts?: Prisma.StockOutUncheckedCreateNestedManyWithoutCreatedByInput
@@ -422,7 +403,6 @@ export type UserUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -433,7 +413,6 @@ export type UserUpdateInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   jobTitle?: Prisma.JobTitleUpdateOneWithoutUsersNestedInput
   role?: Prisma.RoleUpdateOneWithoutUsersNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   shiftSchedules?: Prisma.ShiftScheduleUpdateManyWithoutUserNestedInput
   createdStockOuts?: Prisma.StockOutUpdateManyWithoutCreatedByNestedInput
@@ -448,7 +427,6 @@ export type UserUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -459,7 +437,6 @@ export type UserUncheckedUpdateInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   jobTitleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   shiftSchedules?: Prisma.ShiftScheduleUncheckedUpdateManyWithoutUserNestedInput
   createdStockOuts?: Prisma.StockOutUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -474,7 +451,6 @@ export type UserCreateManyInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -491,7 +467,6 @@ export type UserUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -506,7 +481,6 @@ export type UserUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -533,7 +507,6 @@ export type UserCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  emailVerified?: Prisma.SortOrder
   image?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isScheduled?: Prisma.SortOrder
@@ -550,7 +523,6 @@ export type UserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  emailVerified?: Prisma.SortOrder
   image?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isScheduled?: Prisma.SortOrder
@@ -567,7 +539,6 @@ export type UserMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  emailVerified?: Prisma.SortOrder
   image?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isScheduled?: Prisma.SortOrder
@@ -642,20 +613,6 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
-}
-
-export type UserCreateNestedOneWithoutSessionsInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSessionsInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutSessionsNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSessionsInput
-  upsert?: Prisma.UserUpsertWithoutSessionsInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSessionsInput, Prisma.UserUpdateWithoutSessionsInput>, Prisma.UserUncheckedUpdateWithoutSessionsInput>
 }
 
 export type UserCreateNestedOneWithoutAccountsInput = {
@@ -824,7 +781,6 @@ export type UserCreateWithoutRoleInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -834,7 +790,6 @@ export type UserCreateWithoutRoleInput = {
   updatedAt?: Date | string
   isDeleted?: boolean
   jobTitle?: Prisma.JobTitleCreateNestedOneWithoutUsersInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   shiftSchedules?: Prisma.ShiftScheduleCreateNestedManyWithoutUserInput
   createdStockOuts?: Prisma.StockOutCreateNestedManyWithoutCreatedByInput
@@ -849,7 +804,6 @@ export type UserUncheckedCreateWithoutRoleInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -859,7 +813,6 @@ export type UserUncheckedCreateWithoutRoleInput = {
   updatedAt?: Date | string
   isDeleted?: boolean
   jobTitleId?: string | null
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   shiftSchedules?: Prisma.ShiftScheduleUncheckedCreateNestedManyWithoutUserInput
   createdStockOuts?: Prisma.StockOutUncheckedCreateNestedManyWithoutCreatedByInput
@@ -903,7 +856,6 @@ export type UserScalarWhereInput = {
   id?: Prisma.StringFilter<"User"> | string
   name?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
-  emailVerified?: Prisma.BoolFilter<"User"> | boolean
   image?: Prisma.StringNullableFilter<"User"> | string | null
   status?: Prisma.EnumstatusFilter<"User"> | $Enums.status
   isScheduled?: Prisma.BoolFilter<"User"> | boolean
@@ -916,127 +868,10 @@ export type UserScalarWhereInput = {
   roleId?: Prisma.StringNullableFilter<"User"> | string | null
 }
 
-export type UserCreateWithoutSessionsInput = {
-  id: string
-  name: string
-  email: string
-  emailVerified?: boolean
-  image?: string | null
-  status?: $Enums.status
-  isScheduled?: boolean
-  resignedDate?: Date | string | null
-  resignReason?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  isDeleted?: boolean
-  jobTitle?: Prisma.JobTitleCreateNestedOneWithoutUsersInput
-  role?: Prisma.RoleCreateNestedOneWithoutUsersInput
-  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
-  shiftSchedules?: Prisma.ShiftScheduleCreateNestedManyWithoutUserInput
-  createdStockOuts?: Prisma.StockOutCreateNestedManyWithoutCreatedByInput
-  sentStockOuts?: Prisma.StockOutCreateNestedManyWithoutSentByInput
-  receivedStockOuts?: Prisma.StockOutCreateNestedManyWithoutReceivedByInput
-  cancelledStockOuts?: Prisma.StockOutCreateNestedManyWithoutCancelledByInput
-  stockIns?: Prisma.StockInCreateNestedManyWithoutCreatedByInput
-  cancelledStockIns?: Prisma.StockInCreateNestedManyWithoutCancelledByInput
-}
-
-export type UserUncheckedCreateWithoutSessionsInput = {
-  id: string
-  name: string
-  email: string
-  emailVerified?: boolean
-  image?: string | null
-  status?: $Enums.status
-  isScheduled?: boolean
-  resignedDate?: Date | string | null
-  resignReason?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  isDeleted?: boolean
-  jobTitleId?: string | null
-  roleId?: string | null
-  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
-  shiftSchedules?: Prisma.ShiftScheduleUncheckedCreateNestedManyWithoutUserInput
-  createdStockOuts?: Prisma.StockOutUncheckedCreateNestedManyWithoutCreatedByInput
-  sentStockOuts?: Prisma.StockOutUncheckedCreateNestedManyWithoutSentByInput
-  receivedStockOuts?: Prisma.StockOutUncheckedCreateNestedManyWithoutReceivedByInput
-  cancelledStockOuts?: Prisma.StockOutUncheckedCreateNestedManyWithoutCancelledByInput
-  stockIns?: Prisma.StockInUncheckedCreateNestedManyWithoutCreatedByInput
-  cancelledStockIns?: Prisma.StockInUncheckedCreateNestedManyWithoutCancelledByInput
-}
-
-export type UserCreateOrConnectWithoutSessionsInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
-}
-
-export type UserUpsertWithoutSessionsInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutSessionsInput, Prisma.UserUncheckedUpdateWithoutSessionsInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutSessionsInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutSessionsInput, Prisma.UserUncheckedUpdateWithoutSessionsInput>
-}
-
-export type UserUpdateWithoutSessionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
-  isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  resignedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  resignReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  jobTitle?: Prisma.JobTitleUpdateOneWithoutUsersNestedInput
-  role?: Prisma.RoleUpdateOneWithoutUsersNestedInput
-  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
-  shiftSchedules?: Prisma.ShiftScheduleUpdateManyWithoutUserNestedInput
-  createdStockOuts?: Prisma.StockOutUpdateManyWithoutCreatedByNestedInput
-  sentStockOuts?: Prisma.StockOutUpdateManyWithoutSentByNestedInput
-  receivedStockOuts?: Prisma.StockOutUpdateManyWithoutReceivedByNestedInput
-  cancelledStockOuts?: Prisma.StockOutUpdateManyWithoutCancelledByNestedInput
-  stockIns?: Prisma.StockInUpdateManyWithoutCreatedByNestedInput
-  cancelledStockIns?: Prisma.StockInUpdateManyWithoutCancelledByNestedInput
-}
-
-export type UserUncheckedUpdateWithoutSessionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
-  isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  resignedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  resignReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  jobTitleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
-  shiftSchedules?: Prisma.ShiftScheduleUncheckedUpdateManyWithoutUserNestedInput
-  createdStockOuts?: Prisma.StockOutUncheckedUpdateManyWithoutCreatedByNestedInput
-  sentStockOuts?: Prisma.StockOutUncheckedUpdateManyWithoutSentByNestedInput
-  receivedStockOuts?: Prisma.StockOutUncheckedUpdateManyWithoutReceivedByNestedInput
-  cancelledStockOuts?: Prisma.StockOutUncheckedUpdateManyWithoutCancelledByNestedInput
-  stockIns?: Prisma.StockInUncheckedUpdateManyWithoutCreatedByNestedInput
-  cancelledStockIns?: Prisma.StockInUncheckedUpdateManyWithoutCancelledByNestedInput
-}
-
 export type UserCreateWithoutAccountsInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -1047,7 +882,6 @@ export type UserCreateWithoutAccountsInput = {
   isDeleted?: boolean
   jobTitle?: Prisma.JobTitleCreateNestedOneWithoutUsersInput
   role?: Prisma.RoleCreateNestedOneWithoutUsersInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   shiftSchedules?: Prisma.ShiftScheduleCreateNestedManyWithoutUserInput
   createdStockOuts?: Prisma.StockOutCreateNestedManyWithoutCreatedByInput
   sentStockOuts?: Prisma.StockOutCreateNestedManyWithoutSentByInput
@@ -1061,7 +895,6 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -1072,7 +905,6 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   isDeleted?: boolean
   jobTitleId?: string | null
   roleId?: string | null
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   shiftSchedules?: Prisma.ShiftScheduleUncheckedCreateNestedManyWithoutUserInput
   createdStockOuts?: Prisma.StockOutUncheckedCreateNestedManyWithoutCreatedByInput
   sentStockOuts?: Prisma.StockOutUncheckedCreateNestedManyWithoutSentByInput
@@ -1102,7 +934,6 @@ export type UserUpdateWithoutAccountsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1113,7 +944,6 @@ export type UserUpdateWithoutAccountsInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   jobTitle?: Prisma.JobTitleUpdateOneWithoutUsersNestedInput
   role?: Prisma.RoleUpdateOneWithoutUsersNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   shiftSchedules?: Prisma.ShiftScheduleUpdateManyWithoutUserNestedInput
   createdStockOuts?: Prisma.StockOutUpdateManyWithoutCreatedByNestedInput
   sentStockOuts?: Prisma.StockOutUpdateManyWithoutSentByNestedInput
@@ -1127,7 +957,6 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1138,7 +967,6 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   jobTitleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   shiftSchedules?: Prisma.ShiftScheduleUncheckedUpdateManyWithoutUserNestedInput
   createdStockOuts?: Prisma.StockOutUncheckedUpdateManyWithoutCreatedByNestedInput
   sentStockOuts?: Prisma.StockOutUncheckedUpdateManyWithoutSentByNestedInput
@@ -1152,7 +980,6 @@ export type UserCreateWithoutJobTitleInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -1162,7 +989,6 @@ export type UserCreateWithoutJobTitleInput = {
   updatedAt?: Date | string
   isDeleted?: boolean
   role?: Prisma.RoleCreateNestedOneWithoutUsersInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   shiftSchedules?: Prisma.ShiftScheduleCreateNestedManyWithoutUserInput
   createdStockOuts?: Prisma.StockOutCreateNestedManyWithoutCreatedByInput
@@ -1177,7 +1003,6 @@ export type UserUncheckedCreateWithoutJobTitleInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -1187,7 +1012,6 @@ export type UserUncheckedCreateWithoutJobTitleInput = {
   updatedAt?: Date | string
   isDeleted?: boolean
   roleId?: string | null
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   shiftSchedules?: Prisma.ShiftScheduleUncheckedCreateNestedManyWithoutUserInput
   createdStockOuts?: Prisma.StockOutUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1228,7 +1052,6 @@ export type UserCreateWithoutShiftSchedulesInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -1239,7 +1062,6 @@ export type UserCreateWithoutShiftSchedulesInput = {
   isDeleted?: boolean
   jobTitle?: Prisma.JobTitleCreateNestedOneWithoutUsersInput
   role?: Prisma.RoleCreateNestedOneWithoutUsersInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   createdStockOuts?: Prisma.StockOutCreateNestedManyWithoutCreatedByInput
   sentStockOuts?: Prisma.StockOutCreateNestedManyWithoutSentByInput
@@ -1253,7 +1075,6 @@ export type UserUncheckedCreateWithoutShiftSchedulesInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -1264,7 +1085,6 @@ export type UserUncheckedCreateWithoutShiftSchedulesInput = {
   isDeleted?: boolean
   jobTitleId?: string | null
   roleId?: string | null
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   createdStockOuts?: Prisma.StockOutUncheckedCreateNestedManyWithoutCreatedByInput
   sentStockOuts?: Prisma.StockOutUncheckedCreateNestedManyWithoutSentByInput
@@ -1294,7 +1114,6 @@ export type UserUpdateWithoutShiftSchedulesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1305,7 +1124,6 @@ export type UserUpdateWithoutShiftSchedulesInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   jobTitle?: Prisma.JobTitleUpdateOneWithoutUsersNestedInput
   role?: Prisma.RoleUpdateOneWithoutUsersNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   createdStockOuts?: Prisma.StockOutUpdateManyWithoutCreatedByNestedInput
   sentStockOuts?: Prisma.StockOutUpdateManyWithoutSentByNestedInput
@@ -1319,7 +1137,6 @@ export type UserUncheckedUpdateWithoutShiftSchedulesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1330,7 +1147,6 @@ export type UserUncheckedUpdateWithoutShiftSchedulesInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   jobTitleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   createdStockOuts?: Prisma.StockOutUncheckedUpdateManyWithoutCreatedByNestedInput
   sentStockOuts?: Prisma.StockOutUncheckedUpdateManyWithoutSentByNestedInput
@@ -1344,7 +1160,6 @@ export type UserCreateWithoutCreatedStockOutsInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -1355,7 +1170,6 @@ export type UserCreateWithoutCreatedStockOutsInput = {
   isDeleted?: boolean
   jobTitle?: Prisma.JobTitleCreateNestedOneWithoutUsersInput
   role?: Prisma.RoleCreateNestedOneWithoutUsersInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   shiftSchedules?: Prisma.ShiftScheduleCreateNestedManyWithoutUserInput
   sentStockOuts?: Prisma.StockOutCreateNestedManyWithoutSentByInput
@@ -1369,7 +1183,6 @@ export type UserUncheckedCreateWithoutCreatedStockOutsInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -1380,7 +1193,6 @@ export type UserUncheckedCreateWithoutCreatedStockOutsInput = {
   isDeleted?: boolean
   jobTitleId?: string | null
   roleId?: string | null
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   shiftSchedules?: Prisma.ShiftScheduleUncheckedCreateNestedManyWithoutUserInput
   sentStockOuts?: Prisma.StockOutUncheckedCreateNestedManyWithoutSentByInput
@@ -1399,7 +1211,6 @@ export type UserCreateWithoutSentStockOutsInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -1410,7 +1221,6 @@ export type UserCreateWithoutSentStockOutsInput = {
   isDeleted?: boolean
   jobTitle?: Prisma.JobTitleCreateNestedOneWithoutUsersInput
   role?: Prisma.RoleCreateNestedOneWithoutUsersInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   shiftSchedules?: Prisma.ShiftScheduleCreateNestedManyWithoutUserInput
   createdStockOuts?: Prisma.StockOutCreateNestedManyWithoutCreatedByInput
@@ -1424,7 +1234,6 @@ export type UserUncheckedCreateWithoutSentStockOutsInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -1435,7 +1244,6 @@ export type UserUncheckedCreateWithoutSentStockOutsInput = {
   isDeleted?: boolean
   jobTitleId?: string | null
   roleId?: string | null
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   shiftSchedules?: Prisma.ShiftScheduleUncheckedCreateNestedManyWithoutUserInput
   createdStockOuts?: Prisma.StockOutUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1454,7 +1262,6 @@ export type UserCreateWithoutReceivedStockOutsInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -1465,7 +1272,6 @@ export type UserCreateWithoutReceivedStockOutsInput = {
   isDeleted?: boolean
   jobTitle?: Prisma.JobTitleCreateNestedOneWithoutUsersInput
   role?: Prisma.RoleCreateNestedOneWithoutUsersInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   shiftSchedules?: Prisma.ShiftScheduleCreateNestedManyWithoutUserInput
   createdStockOuts?: Prisma.StockOutCreateNestedManyWithoutCreatedByInput
@@ -1479,7 +1285,6 @@ export type UserUncheckedCreateWithoutReceivedStockOutsInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -1490,7 +1295,6 @@ export type UserUncheckedCreateWithoutReceivedStockOutsInput = {
   isDeleted?: boolean
   jobTitleId?: string | null
   roleId?: string | null
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   shiftSchedules?: Prisma.ShiftScheduleUncheckedCreateNestedManyWithoutUserInput
   createdStockOuts?: Prisma.StockOutUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1509,7 +1313,6 @@ export type UserCreateWithoutCancelledStockOutsInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -1520,7 +1323,6 @@ export type UserCreateWithoutCancelledStockOutsInput = {
   isDeleted?: boolean
   jobTitle?: Prisma.JobTitleCreateNestedOneWithoutUsersInput
   role?: Prisma.RoleCreateNestedOneWithoutUsersInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   shiftSchedules?: Prisma.ShiftScheduleCreateNestedManyWithoutUserInput
   createdStockOuts?: Prisma.StockOutCreateNestedManyWithoutCreatedByInput
@@ -1534,7 +1336,6 @@ export type UserUncheckedCreateWithoutCancelledStockOutsInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -1545,7 +1346,6 @@ export type UserUncheckedCreateWithoutCancelledStockOutsInput = {
   isDeleted?: boolean
   jobTitleId?: string | null
   roleId?: string | null
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   shiftSchedules?: Prisma.ShiftScheduleUncheckedCreateNestedManyWithoutUserInput
   createdStockOuts?: Prisma.StockOutUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1575,7 +1375,6 @@ export type UserUpdateWithoutCreatedStockOutsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1586,7 +1385,6 @@ export type UserUpdateWithoutCreatedStockOutsInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   jobTitle?: Prisma.JobTitleUpdateOneWithoutUsersNestedInput
   role?: Prisma.RoleUpdateOneWithoutUsersNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   shiftSchedules?: Prisma.ShiftScheduleUpdateManyWithoutUserNestedInput
   sentStockOuts?: Prisma.StockOutUpdateManyWithoutSentByNestedInput
@@ -1600,7 +1398,6 @@ export type UserUncheckedUpdateWithoutCreatedStockOutsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1611,7 +1408,6 @@ export type UserUncheckedUpdateWithoutCreatedStockOutsInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   jobTitleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   shiftSchedules?: Prisma.ShiftScheduleUncheckedUpdateManyWithoutUserNestedInput
   sentStockOuts?: Prisma.StockOutUncheckedUpdateManyWithoutSentByNestedInput
@@ -1636,7 +1432,6 @@ export type UserUpdateWithoutSentStockOutsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1647,7 +1442,6 @@ export type UserUpdateWithoutSentStockOutsInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   jobTitle?: Prisma.JobTitleUpdateOneWithoutUsersNestedInput
   role?: Prisma.RoleUpdateOneWithoutUsersNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   shiftSchedules?: Prisma.ShiftScheduleUpdateManyWithoutUserNestedInput
   createdStockOuts?: Prisma.StockOutUpdateManyWithoutCreatedByNestedInput
@@ -1661,7 +1455,6 @@ export type UserUncheckedUpdateWithoutSentStockOutsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1672,7 +1465,6 @@ export type UserUncheckedUpdateWithoutSentStockOutsInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   jobTitleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   shiftSchedules?: Prisma.ShiftScheduleUncheckedUpdateManyWithoutUserNestedInput
   createdStockOuts?: Prisma.StockOutUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1697,7 +1489,6 @@ export type UserUpdateWithoutReceivedStockOutsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1708,7 +1499,6 @@ export type UserUpdateWithoutReceivedStockOutsInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   jobTitle?: Prisma.JobTitleUpdateOneWithoutUsersNestedInput
   role?: Prisma.RoleUpdateOneWithoutUsersNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   shiftSchedules?: Prisma.ShiftScheduleUpdateManyWithoutUserNestedInput
   createdStockOuts?: Prisma.StockOutUpdateManyWithoutCreatedByNestedInput
@@ -1722,7 +1512,6 @@ export type UserUncheckedUpdateWithoutReceivedStockOutsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1733,7 +1522,6 @@ export type UserUncheckedUpdateWithoutReceivedStockOutsInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   jobTitleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   shiftSchedules?: Prisma.ShiftScheduleUncheckedUpdateManyWithoutUserNestedInput
   createdStockOuts?: Prisma.StockOutUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1758,7 +1546,6 @@ export type UserUpdateWithoutCancelledStockOutsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1769,7 +1556,6 @@ export type UserUpdateWithoutCancelledStockOutsInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   jobTitle?: Prisma.JobTitleUpdateOneWithoutUsersNestedInput
   role?: Prisma.RoleUpdateOneWithoutUsersNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   shiftSchedules?: Prisma.ShiftScheduleUpdateManyWithoutUserNestedInput
   createdStockOuts?: Prisma.StockOutUpdateManyWithoutCreatedByNestedInput
@@ -1783,7 +1569,6 @@ export type UserUncheckedUpdateWithoutCancelledStockOutsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1794,7 +1579,6 @@ export type UserUncheckedUpdateWithoutCancelledStockOutsInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   jobTitleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   shiftSchedules?: Prisma.ShiftScheduleUncheckedUpdateManyWithoutUserNestedInput
   createdStockOuts?: Prisma.StockOutUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1808,7 +1592,6 @@ export type UserCreateWithoutStockInsInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -1819,7 +1602,6 @@ export type UserCreateWithoutStockInsInput = {
   isDeleted?: boolean
   jobTitle?: Prisma.JobTitleCreateNestedOneWithoutUsersInput
   role?: Prisma.RoleCreateNestedOneWithoutUsersInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   shiftSchedules?: Prisma.ShiftScheduleCreateNestedManyWithoutUserInput
   createdStockOuts?: Prisma.StockOutCreateNestedManyWithoutCreatedByInput
@@ -1833,7 +1615,6 @@ export type UserUncheckedCreateWithoutStockInsInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -1844,7 +1625,6 @@ export type UserUncheckedCreateWithoutStockInsInput = {
   isDeleted?: boolean
   jobTitleId?: string | null
   roleId?: string | null
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   shiftSchedules?: Prisma.ShiftScheduleUncheckedCreateNestedManyWithoutUserInput
   createdStockOuts?: Prisma.StockOutUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1863,7 +1643,6 @@ export type UserCreateWithoutCancelledStockInsInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -1874,7 +1653,6 @@ export type UserCreateWithoutCancelledStockInsInput = {
   isDeleted?: boolean
   jobTitle?: Prisma.JobTitleCreateNestedOneWithoutUsersInput
   role?: Prisma.RoleCreateNestedOneWithoutUsersInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   shiftSchedules?: Prisma.ShiftScheduleCreateNestedManyWithoutUserInput
   createdStockOuts?: Prisma.StockOutCreateNestedManyWithoutCreatedByInput
@@ -1888,7 +1666,6 @@ export type UserUncheckedCreateWithoutCancelledStockInsInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -1899,7 +1676,6 @@ export type UserUncheckedCreateWithoutCancelledStockInsInput = {
   isDeleted?: boolean
   jobTitleId?: string | null
   roleId?: string | null
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   shiftSchedules?: Prisma.ShiftScheduleUncheckedCreateNestedManyWithoutUserInput
   createdStockOuts?: Prisma.StockOutUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1929,7 +1705,6 @@ export type UserUpdateWithoutStockInsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1940,7 +1715,6 @@ export type UserUpdateWithoutStockInsInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   jobTitle?: Prisma.JobTitleUpdateOneWithoutUsersNestedInput
   role?: Prisma.RoleUpdateOneWithoutUsersNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   shiftSchedules?: Prisma.ShiftScheduleUpdateManyWithoutUserNestedInput
   createdStockOuts?: Prisma.StockOutUpdateManyWithoutCreatedByNestedInput
@@ -1954,7 +1728,6 @@ export type UserUncheckedUpdateWithoutStockInsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1965,7 +1738,6 @@ export type UserUncheckedUpdateWithoutStockInsInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   jobTitleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   shiftSchedules?: Prisma.ShiftScheduleUncheckedUpdateManyWithoutUserNestedInput
   createdStockOuts?: Prisma.StockOutUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1990,7 +1762,6 @@ export type UserUpdateWithoutCancelledStockInsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2001,7 +1772,6 @@ export type UserUpdateWithoutCancelledStockInsInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   jobTitle?: Prisma.JobTitleUpdateOneWithoutUsersNestedInput
   role?: Prisma.RoleUpdateOneWithoutUsersNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   shiftSchedules?: Prisma.ShiftScheduleUpdateManyWithoutUserNestedInput
   createdStockOuts?: Prisma.StockOutUpdateManyWithoutCreatedByNestedInput
@@ -2015,7 +1785,6 @@ export type UserUncheckedUpdateWithoutCancelledStockInsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2026,7 +1795,6 @@ export type UserUncheckedUpdateWithoutCancelledStockInsInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   jobTitleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   shiftSchedules?: Prisma.ShiftScheduleUncheckedUpdateManyWithoutUserNestedInput
   createdStockOuts?: Prisma.StockOutUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2040,7 +1808,6 @@ export type UserCreateManyRoleInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -2056,7 +1823,6 @@ export type UserUpdateWithoutRoleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2066,7 +1832,6 @@ export type UserUpdateWithoutRoleInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   jobTitle?: Prisma.JobTitleUpdateOneWithoutUsersNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   shiftSchedules?: Prisma.ShiftScheduleUpdateManyWithoutUserNestedInput
   createdStockOuts?: Prisma.StockOutUpdateManyWithoutCreatedByNestedInput
@@ -2081,7 +1846,6 @@ export type UserUncheckedUpdateWithoutRoleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2091,7 +1855,6 @@ export type UserUncheckedUpdateWithoutRoleInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   jobTitleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   shiftSchedules?: Prisma.ShiftScheduleUncheckedUpdateManyWithoutUserNestedInput
   createdStockOuts?: Prisma.StockOutUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2106,7 +1869,6 @@ export type UserUncheckedUpdateManyWithoutRoleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2122,7 +1884,6 @@ export type UserCreateManyJobTitleInput = {
   id: string
   name: string
   email: string
-  emailVerified?: boolean
   image?: string | null
   status?: $Enums.status
   isScheduled?: boolean
@@ -2138,7 +1899,6 @@ export type UserUpdateWithoutJobTitleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2148,7 +1908,6 @@ export type UserUpdateWithoutJobTitleInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.RoleUpdateOneWithoutUsersNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   shiftSchedules?: Prisma.ShiftScheduleUpdateManyWithoutUserNestedInput
   createdStockOuts?: Prisma.StockOutUpdateManyWithoutCreatedByNestedInput
@@ -2163,7 +1922,6 @@ export type UserUncheckedUpdateWithoutJobTitleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2173,7 +1931,6 @@ export type UserUncheckedUpdateWithoutJobTitleInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   shiftSchedules?: Prisma.ShiftScheduleUncheckedUpdateManyWithoutUserNestedInput
   createdStockOuts?: Prisma.StockOutUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2188,7 +1945,6 @@ export type UserUncheckedUpdateManyWithoutJobTitleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   isScheduled?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2206,7 +1962,6 @@ export type UserUncheckedUpdateManyWithoutJobTitleInput = {
  */
 
 export type UserCountOutputType = {
-  sessions: number
   accounts: number
   shiftSchedules: number
   createdStockOuts: number
@@ -2218,7 +1973,6 @@ export type UserCountOutputType = {
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  sessions?: boolean | UserCountOutputTypeCountSessionsArgs
   accounts?: boolean | UserCountOutputTypeCountAccountsArgs
   shiftSchedules?: boolean | UserCountOutputTypeCountShiftSchedulesArgs
   createdStockOuts?: boolean | UserCountOutputTypeCountCreatedStockOutsArgs
@@ -2237,13 +1991,6 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Select specific fields to fetch from the UserCountOutputType
    */
   select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
-}
-
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.SessionWhereInput
 }
 
 /**
@@ -2307,7 +2054,6 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   id?: boolean
   name?: boolean
   email?: boolean
-  emailVerified?: boolean
   image?: boolean
   status?: boolean
   isScheduled?: boolean
@@ -2320,7 +2066,6 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   roleId?: boolean
   jobTitle?: boolean | Prisma.User$jobTitleArgs<ExtArgs>
   role?: boolean | Prisma.User$roleArgs<ExtArgs>
-  sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
   shiftSchedules?: boolean | Prisma.User$shiftSchedulesArgs<ExtArgs>
   createdStockOuts?: boolean | Prisma.User$createdStockOutsArgs<ExtArgs>
@@ -2336,7 +2081,6 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   name?: boolean
   email?: boolean
-  emailVerified?: boolean
   image?: boolean
   status?: boolean
   isScheduled?: boolean
@@ -2355,7 +2099,6 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   name?: boolean
   email?: boolean
-  emailVerified?: boolean
   image?: boolean
   status?: boolean
   isScheduled?: boolean
@@ -2374,7 +2117,6 @@ export type UserSelectScalar = {
   id?: boolean
   name?: boolean
   email?: boolean
-  emailVerified?: boolean
   image?: boolean
   status?: boolean
   isScheduled?: boolean
@@ -2387,11 +2129,10 @@ export type UserSelectScalar = {
   roleId?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "emailVerified" | "image" | "status" | "isScheduled" | "resignedDate" | "resignReason" | "createdAt" | "updatedAt" | "isDeleted" | "jobTitleId" | "roleId", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "image" | "status" | "isScheduled" | "resignedDate" | "resignReason" | "createdAt" | "updatedAt" | "isDeleted" | "jobTitleId" | "roleId", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   jobTitle?: boolean | Prisma.User$jobTitleArgs<ExtArgs>
   role?: boolean | Prisma.User$roleArgs<ExtArgs>
-  sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
   shiftSchedules?: boolean | Prisma.User$shiftSchedulesArgs<ExtArgs>
   createdStockOuts?: boolean | Prisma.User$createdStockOutsArgs<ExtArgs>
@@ -2416,7 +2157,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     jobTitle: Prisma.$JobTitlePayload<ExtArgs> | null
     role: Prisma.$RolePayload<ExtArgs> | null
-    sessions: Prisma.$SessionPayload<ExtArgs>[]
     accounts: Prisma.$AccountPayload<ExtArgs>[]
     shiftSchedules: Prisma.$ShiftSchedulePayload<ExtArgs>[]
     createdStockOuts: Prisma.$StockOutPayload<ExtArgs>[]
@@ -2430,7 +2170,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     id: string
     name: string
     email: string
-    emailVerified: boolean
     image: string | null
     status: $Enums.status
     isScheduled: boolean
@@ -2837,7 +2576,6 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   jobTitle<T extends Prisma.User$jobTitleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$jobTitleArgs<ExtArgs>>): Prisma.Prisma__JobTitleClient<runtime.Types.Result.GetResult<Prisma.$JobTitlePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   role<T extends Prisma.User$roleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$roleArgs<ExtArgs>>): Prisma.Prisma__RoleClient<runtime.Types.Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   accounts<T extends Prisma.User$accountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$accountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   shiftSchedules<T extends Prisma.User$shiftSchedulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$shiftSchedulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftSchedulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdStockOuts<T extends Prisma.User$createdStockOutsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdStockOutsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockOutPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2878,7 +2616,6 @@ export interface UserFieldRefs {
   readonly id: Prisma.FieldRef<"User", 'String'>
   readonly name: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>
-  readonly emailVerified: Prisma.FieldRef<"User", 'Boolean'>
   readonly image: Prisma.FieldRef<"User", 'String'>
   readonly status: Prisma.FieldRef<"User", 'status'>
   readonly isScheduled: Prisma.FieldRef<"User", 'Boolean'>
@@ -3325,30 +3062,6 @@ export type User$roleArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs 
    */
   include?: Prisma.RoleInclude<ExtArgs> | null
   where?: Prisma.RoleWhereInput
-}
-
-/**
- * User.sessions
- */
-export type User$sessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Session
-   */
-  select?: Prisma.SessionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Session
-   */
-  omit?: Prisma.SessionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SessionInclude<ExtArgs> | null
-  where?: Prisma.SessionWhereInput
-  orderBy?: Prisma.SessionOrderByWithRelationInput | Prisma.SessionOrderByWithRelationInput[]
-  cursor?: Prisma.SessionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.SessionScalarFieldEnum | Prisma.SessionScalarFieldEnum[]
 }
 
 /**

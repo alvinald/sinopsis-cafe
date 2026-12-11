@@ -132,7 +132,6 @@ export function DetailPopup({
                   <th className="px-3 py-2 font-medium">Item</th>
                   <th className="px-3 py-2 font-medium">SKU</th>
                   <th className="px-3 py-2 text-right font-medium">Qty</th>
-                  <th className="px-3 py-2 text-right font-medium">Stok</th>
                 </tr>
               </thead>
               <tbody>
@@ -144,9 +143,6 @@ export function DetailPopup({
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums">
                       {line.qty} {line.item.unit}
-                    </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-muted-foreground">
-                      {line.item.stock} {line.item.unit}
                     </td>
                   </tr>
                 ))}
