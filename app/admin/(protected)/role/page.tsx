@@ -6,7 +6,7 @@ import { RoleFormDialog } from "@/components/page/role/role-form-dialog";
 import { PermissionList } from "@/components/page/role/permission-list";
 import { RoleHeader } from "@/components/page/role/role-header";
 import { RoleList } from "@/components/page/role/role-list";
-import { authClient } from "@/lib/auth-client";
+import { useSession } from "@/lib/auth-client";
 import { can } from "@/lib/rbac";
 import { Permission } from "@/lib/types/permission-types";
 import {
@@ -31,7 +31,7 @@ export default function RolePermissionPage() {
   >(null);
 
   const router = useRouter();
-  const { data: session, isPending } = authClient.useSession();
+  const { data: session, isPending } = useSession();
 
   useEffect(() => {
     if (isPending) return;

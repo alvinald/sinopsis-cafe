@@ -22,7 +22,7 @@ import { JobTitleWithDept } from "@/lib/types/job-title-types";
 import { Role } from "@/lib/types/role-types";
 import { Department } from "@/lib/types/department-types";
 import { UserFormDialog } from "@/components/page/user/user-form-dialog";
-import { authClient } from "@/lib/auth-client";
+import { useSession } from "@/lib/auth-client";
 import { can } from "@/lib/rbac";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -45,7 +45,7 @@ export default function UserListPage() {
   >(null);
 
   const router = useRouter();
-  const { data: session, isPending } = authClient.useSession();
+  const { data: session, isPending } = useSession();
 
   useEffect(() => {
     if (isPending) return;

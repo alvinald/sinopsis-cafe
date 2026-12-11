@@ -1,11 +1,10 @@
 import { LoginForm } from "@/components/login-form";
 import { Logo } from "@/components/logo";
-import { headers } from "next/headers";
-import { auth } from "@/lib/auth";
+import { getSession } from "@/lib/auth";
 import { redirect } from "next/navigation";
 
 export default async function Page() {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getSession();
   if (session) redirect("/admin/dashboard");
 
   return (

@@ -1,17 +1,15 @@
 // lib/auth-guard.ts
 import { cache } from "react";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth";
+
+import { getSession } from "@/lib/auth";
 
 /**
  * Memoized per-request: dipanggil berkali-kali di layout & page
  * hanya akan mengeksekusi getSession 1 kali saja.
  */
 export const getCurrentSession = cache(async () => {
-  return await auth.api.getSession({
-    headers: await headers(),
-  });
+  return await getSession();
 });
 
 /**
@@ -32,10 +30,7 @@ export async function protectPage(_resource: string) {
  * Guard untuk Server Actions ("use server") & Route Handlers (route.ts)
  * Cek login + izin fungsi spesifik (resource:action)
  */
-export async function protectAction(
-  _resource: string,
-  _action: string,
-) {
+export async function protectAction(_resource: string, _action: string) {
   const data = await getCurrentSession();
 
   if (!data) {

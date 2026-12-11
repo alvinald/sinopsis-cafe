@@ -25,7 +25,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
-import { authClient } from "@/lib/auth-client";
+import { logout } from "@/lib/auth-client";
 
 const getInitials = (name: string) =>
   name
@@ -50,13 +50,8 @@ export function NavUser({
   const initials = getInitials(user.name);
 
   const handleLogout = async () => {
-    await authClient.signOut({
-      fetchOptions: {
-        onSuccess: () => {
-          router.replace("/login");
-        },
-      },
-    });
+    await logout();
+    router.replace("/login");
   };
 
   const handleChangePassword = () => {

@@ -17,7 +17,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { authClient } from "@/lib/auth-client";
+import { useSession } from "@/lib/auth-client";
 import { exportToExcel } from "@/lib/export-excel";
 import { can } from "@/lib/rbac";
 import { cn } from "@/lib/utils";
@@ -96,7 +96,7 @@ function SortableHead({
 
 export default function StockReportPage() {
   const router = useRouter();
-  const { data: session, isPending } = authClient.useSession();
+  const { data: session, isPending } = useSession();
   const [dateRange, setDateRange] = useState(getDefaultDateRange);
   const [rows, setRows] = useState<StockReportRow[]>([]);
   const [loading, setLoading] = useState(true);

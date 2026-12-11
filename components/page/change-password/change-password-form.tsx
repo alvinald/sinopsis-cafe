@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 
-import { authClient } from "@/lib/auth-client";
+import { logout, useSession } from "@/lib/auth-client";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -31,20 +31,15 @@ type ChangePasswordPayload = {
 
 export function ChangePasswordForm() {
   const router = useRouter();
-  const { data: session } = authClient.useSession();
+  const { data: session } = useSession();
   const [saving, setSaving] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
   async function handleLogout() {
     setLoggingOut(true);
     try {
-      await authClient.signOut({
-        fetchOptions: {
-          onSuccess: () => {
-            router.replace("/login");
-          },
-        },
-      });
+      await logout();
+      router.replace("/login");
     } finally {
       setLoggingOut(false);
     }

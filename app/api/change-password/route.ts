@@ -1,12 +1,18 @@
-import { hashPassword, verifyPassword } from "better-auth/crypto";
 import { NextRequest, NextResponse } from "next/server";
 
-import { auth } from "@/lib/auth";
+import {
+  AUTH_COOKIE,
+  authCookieOptions,
+  buildSession,
+  getSession,
+  signToken,
+} from "@/lib/auth";
+import { hashPassword, verifyPassword } from "@/lib/password";
 import { prisma } from "@/lib/prisma";
 import { ChangePasswordRequestSchema } from "@/lib/types/change-password-types";
 
 export async function POST(request: NextRequest) {
-  const session = await auth.api.getSession({ headers: request.headers });
+  const session = await getSession();
 
   if (!session) {
     return NextResponse.json(
@@ -44,10 +50,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const isValid = await verifyPassword({
-      hash: account.password,
-      password: parsed.data.currentPassword,
-    });
+    const isValid = await verifyPassword(
+      account.password,
+      parsed.data.currentPassword,
+    );
 
     if (!isValid) {
       return NextResponse.json(
@@ -63,10 +69,22 @@ export async function POST(request: NextRequest) {
       data: { password: hashedPassword },
     });
 
-    return NextResponse.json({
+    // Terbitkan ulang token supaya status mustChangePassword ikut terbarui.
+    const refreshed = await buildSession(session.user.id);
+    const response = NextResponse.json({
       success: true,
       message: "Password berhasil diubah",
     });
+
+    if (refreshed) {
+      response.cookies.set(
+        AUTH_COOKIE,
+        signToken(refreshed),
+        authCookieOptions,
+      );
+    }
+
+    return response;
   } catch (error) {
     console.error("Error changing password:", error);
     return NextResponse.json(

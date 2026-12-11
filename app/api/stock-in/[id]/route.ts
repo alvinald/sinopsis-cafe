@@ -1,5 +1,5 @@
 import { requireChangedPassword } from "@/lib/api-password-guard";
-import { auth } from "@/lib/auth";
+import { getSession } from "@/lib/auth";
 import { Prisma } from "@/lib/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import { UpdateStockInStatusSchema } from "@/lib/types/stock-in-types";
@@ -26,7 +26,6 @@ const stockInInclude = {
           sku: true,
           name: true,
           unit: true,
-          stock: true,
           status: true,
           isDeleted: true,
         },
@@ -65,7 +64,7 @@ export async function GET(
 ) {
   const guard = await requireChangedPassword(request);
   if (guard) return guard;
-  const session = await auth.api.getSession({ headers: request.headers });
+  const session = await getSession();
 
   if (!session) {
     return NextResponse.json({ error: "Harap login ulang" }, { status: 401 });
@@ -100,7 +99,7 @@ export async function PUT(
 ) {
   const guard = await requireChangedPassword(request);
   if (guard) return guard;
-  const session = await auth.api.getSession({ headers: request.headers });
+  const session = await getSession();
 
   if (!session) {
     return NextResponse.json({ error: "Harap login ulang" }, { status: 401 });

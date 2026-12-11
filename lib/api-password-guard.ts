@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 
-import { auth } from "@/lib/auth";
+import { getSession } from "@/lib/auth";
 
-export async function requireChangedPassword(request: Request) {
-  const session = await auth.api.getSession({ headers: request.headers });
+export async function requireChangedPassword(_request?: Request) {
+  const session = await getSession();
 
   if (!session) {
     return NextResponse.json(

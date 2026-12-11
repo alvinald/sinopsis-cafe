@@ -17,7 +17,7 @@ import {
   type UpdateItemRequest,
 } from "@/lib/types/item-types";
 import { can } from "@/lib/rbac";
-import { authClient } from "@/lib/auth-client";
+import { useSession } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
 import { LoadingScreen } from "@/components/loading";
 
@@ -36,7 +36,7 @@ export default function ItemPage() {
   >(null);
 
   const router = useRouter();
-  const { data: session, isPending } = authClient.useSession();
+  const { data: session, isPending } = useSession();
 
   useEffect(() => {
     if (isPending) return;

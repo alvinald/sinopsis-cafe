@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { authClient } from "@/lib/auth-client";
+import { login } from "@/lib/auth-client";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -32,22 +32,22 @@ export function LoginForm({
 
     const formData = new FormData(e.currentTarget);
 
-    const res = await authClient.signIn.email({
-      email: formData.get("email") as string,
-      password: formData.get("password") as string,
-    });
+    const res = await login(
+      formData.get("email") as string,
+      formData.get("password") as string,
+    );
 
     setLoading(false);
 
-    if (res.error) {
-      setError(res.error.message || "Terjadi kesalahan.");
+    if (!res.ok) {
+      setError(res.message);
     } else {
-      const session = await authClient.getSession();
       router.replace(
-        session.data?.mustChangePassword
+        res.mustChangePassword
           ? "/admin/change-password"
           : "/admin/dashboard",
       );
+      router.refresh();
     }
   }
 

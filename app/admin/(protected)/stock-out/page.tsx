@@ -18,7 +18,7 @@ import { Plus } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { can } from "@/lib/rbac";
-import { authClient } from "@/lib/auth-client";
+import { useSession } from "@/lib/auth-client";
 import { LoadingScreen } from "@/components/loading";
 import { exportToExcel } from "@/lib/export-excel";
 import { useRouter } from "next/navigation";
@@ -85,7 +85,7 @@ export default function StockOutPage() {
   const [isDetailOpen, setIsDetailOpen] = useState(false);
 
   const router = useRouter();
-  const { data: session, isPending } = authClient.useSession();
+  const { data: session, isPending } = useSession();
 
   useEffect(() => {
     if (isPending) return;

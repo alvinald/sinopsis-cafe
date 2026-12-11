@@ -1,5 +1,5 @@
 import { requireChangedPassword } from "@/lib/api-password-guard";
-import { auth } from "@/lib/auth";
+import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { UpdateStockOutStatusSchema } from "@/lib/types/stock-out-types";
 import { NextRequest, NextResponse } from "next/server";
@@ -13,7 +13,7 @@ export async function PUT(
 ) {
   const guard = await requireChangedPassword(request);
   if (guard) return guard;
-  const session = await auth.api.getSession({ headers: request.headers });
+  const session = await getSession();
   const { id } = await params;
 
   if (!session) {

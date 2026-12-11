@@ -1,5 +1,5 @@
 import { requireChangedPassword } from "@/lib/api-password-guard";
-import { auth } from "@/lib/auth";
+import { getSession } from "@/lib/auth";
 import { Prisma } from "@/lib/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import {
@@ -30,7 +30,6 @@ const stockInInclude = {
           sku: true,
           name: true,
           unit: true,
-          stock: true,
           status: true,
           isDeleted: true,
         },
@@ -76,7 +75,7 @@ function handleError(error: unknown, message: string) {
 export async function GET(request: NextRequest) {
   const guard = await requireChangedPassword(request);
   if (guard) return guard;
-  const session = await auth.api.getSession({ headers: request.headers });
+  const session = await getSession();
 
   if (!session) {
     return NextResponse.json({ error: "Harap login ulang" }, { status: 401 });
@@ -99,7 +98,7 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const guard = await requireChangedPassword(request);
   if (guard) return guard;
-  const session = await auth.api.getSession({ headers: request.headers });
+  const session = await getSession();
 
   if (!session) {
     return NextResponse.json({ error: "Harap login ulang" }, { status: 401 });
@@ -165,7 +164,7 @@ export async function POST(request: NextRequest) {
 export async function PUT(request: NextRequest) {
   const guard = await requireChangedPassword(request);
   if (guard) return guard;
-  const session = await auth.api.getSession({ headers: request.headers });
+  const session = await getSession();
 
   if (!session) {
     return NextResponse.json({ error: "Harap login ulang" }, { status: 401 });

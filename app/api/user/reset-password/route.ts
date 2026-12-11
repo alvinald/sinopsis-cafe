@@ -1,8 +1,8 @@
 import { requireChangedPassword } from "@/lib/api-password-guard";
-import { hashPassword } from "better-auth/crypto";
 import { NextRequest, NextResponse } from "next/server";
 
-import { auth } from "@/lib/auth";
+import { getSession } from "@/lib/auth";
+import { hashPassword } from "@/lib/password";
 import { DEFAULT_USER_PASSWORD } from "@/lib/constants/password";
 import { Prisma } from "@/lib/generated/prisma/client";
 import { getUserPermissions } from "@/lib/permissions.server";
@@ -12,7 +12,7 @@ import { ResetUserPasswordRequestSchema } from "@/lib/types/user-types";
 export async function POST(request: NextRequest) {
   const guard = await requireChangedPassword(request);
   if (guard) return guard;
-  const session = await auth.api.getSession({ headers: request.headers });
+  const session = await getSession();
 
   if (!session) {
     return NextResponse.json(
