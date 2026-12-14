@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { X } from "lucide-react";
+import { Loader2, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
@@ -79,12 +79,12 @@ export function ItemFormDialog({
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
             <h2 id="item-form-title" className="text-lg font-semibold">
-              {isCreate ? "Tambah Item" : "Edit Item"}
+              {isCreate ? "Tambah Barang" : "Ubah Barang"}
             </h2>
             <p className="text-xs text-muted-foreground">
               {isCreate
-                ? "Tambahkan item baru ke inventory."
-                : "Perbarui data item inventory."}
+                ? "Tambahkan barang baru ke persediaan."
+                : "Perbarui data barang persediaan."}
             </p>
           </div>
 
@@ -132,14 +132,14 @@ export function ItemFormDialog({
             </div>
 
             <Field>
-              <FieldLabel htmlFor="item-name">Nama Item</FieldLabel>
+              <FieldLabel htmlFor="item-name">Nama Barang</FieldLabel>
               <Input
                 id="item-name"
                 type="text"
                 required
                 value={name}
                 onChange={(event) => setName(event.target.value)}
-                placeholder="Nama item"
+                placeholder="Nama barang"
                 className="h-10"
               />
             </Field>
@@ -151,15 +151,15 @@ export function ItemFormDialog({
                   value={status}
                   onValueChange={(value) => setStatus(value ?? "ACTIVE")}
                 >
-                  <SelectTrigger id="user-status" className="h-10 w-full">
+                  <SelectTrigger id="item-status" className="h-10 w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem key={"ACTIVE"} value="ACTIVE">
-                      Active
+                      Aktif
                     </SelectItem>
                     <SelectItem key={"INACTIVE"} value="INACTIVE">
-                      Inactive
+                      Nonaktif
                     </SelectItem>
                   </SelectContent>
                 </Select>
@@ -182,7 +182,16 @@ export function ItemFormDialog({
               Batal
             </Button>
             <Button type="submit" size="sm" disabled={saving}>
-              {saving ? "Menyimpan..." : isCreate ? "Tambah" : "Simpan"}
+              {saving ? (
+                <>
+                  <Loader2 className="size-4 animate-spin" />
+                  Menyimpan...
+                </>
+              ) : isCreate ? (
+                "Tambah"
+              ) : (
+                "Simpan"
+              )}
             </Button>
           </div>
         </form>

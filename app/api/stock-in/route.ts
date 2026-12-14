@@ -2,6 +2,7 @@ import { requireChangedPassword } from "@/lib/api-password-guard";
 import { getSession } from "@/lib/auth";
 import { Prisma } from "@/lib/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
+import { can } from "@/lib/rbac";
 import {
   RequestStockInSchema,
   UpdateStockInSchema,
@@ -57,7 +58,7 @@ function handleError(error: unknown, message: string) {
 
       if (modelName === "Item") {
         return NextResponse.json(
-          { error: "Item tidak ditemukan" },
+          { error: "Barang tidak ditemukan" },
           { status: 400 },
         );
       }
@@ -81,6 +82,10 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Harap login ulang" }, { status: 401 });
   }
 
+  if (!can(session.permissions, "STOCKIN:VIEW")) {
+    return NextResponse.json({ error: "Tidak memiliki izin" }, { status: 403 });
+  }
+
   try {
     const stockIns = await prisma.stockIn.findMany({
       include: stockInInclude,
@@ -102,6 +107,10 @@ export async function POST(request: NextRequest) {
 
   if (!session) {
     return NextResponse.json({ error: "Harap login ulang" }, { status: 401 });
+  }
+
+  if (!can(session.permissions, "STOCKIN:CREATE")) {
+    return NextResponse.json({ error: "Tidak memiliki izin" }, { status: 403 });
   }
 
   const body = await request.json().catch(() => null);
@@ -155,7 +164,11 @@ export async function POST(request: NextRequest) {
       });
     });
 
-    return NextResponse.json(stockIn);
+    return NextResponse.json({
+      success: true,
+      message: "Barang masuk berhasil dibuat",
+      data: stockIn,
+    });
   } catch (error) {
     return handleError(error, "Gagal menyimpan data barang masuk");
   }
@@ -168,6 +181,10 @@ export async function PUT(request: NextRequest) {
 
   if (!session) {
     return NextResponse.json({ error: "Harap login ulang" }, { status: 401 });
+  }
+
+  if (!can(session.permissions, "STOCKIN:UPDATE")) {
+    return NextResponse.json({ error: "Tidak memiliki izin" }, { status: 403 });
   }
 
   const body = await request.json().catch(() => null);
@@ -220,7 +237,11 @@ export async function PUT(request: NextRequest) {
       });
     });
 
-    return NextResponse.json(stockIn);
+    return NextResponse.json({
+      success: true,
+      message: "Barang masuk berhasil diperbarui",
+      data: stockIn,
+    });
   } catch (error) {
     return handleError(error, "Gagal memperbarui data barang masuk");
   }

@@ -87,10 +87,10 @@ const UserFilter = ({
             onValueChange={(val) => setRoleFilter(val ?? "")}
           >
             <SelectTrigger className="w-full md:w-50 rounded-xl">
-              <SelectValue placeholder="Role Access" />
+              <SelectValue placeholder="Peran" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">Semua Peran (Role)</SelectItem>
+              <SelectItem value="">Semua Peran</SelectItem>
               {roles?.map((role) => (
                 <SelectItem key={role.id} value={role.name}>
                   {role.name}

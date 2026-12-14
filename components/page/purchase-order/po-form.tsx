@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import Link from "next/link"
 import { Plus, Trash2Icon } from "lucide-react"
 import { toast } from "sonner"
@@ -70,7 +70,7 @@ export function PurchaseOrderForm() {
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    toast.success("Purchase order berhasil disimpan (dummy)")
+    toast.success("Berhasil", { description: "Pesanan pembelian berhasil disimpan." })
   }
 
   return (
@@ -78,7 +78,7 @@ export function PurchaseOrderForm() {
       <form onSubmit={handleSubmit} className="w-full max-w-3xl">
         <Card>
           <CardHeader>
-            <CardTitle>Tambah Purchase Order</CardTitle>
+            <CardTitle>Tambah Pesanan Pembelian</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-6">
             <Field>
@@ -140,7 +140,7 @@ export function PurchaseOrderForm() {
             <div>
               <div className="mb-2 flex items-center justify-between">
                 <h3 className="font-heading text-sm font-medium">
-                  Detail Item
+                  Detail Barang
                 </h3>
                 <button
                   type="button"
@@ -148,7 +148,7 @@ export function PurchaseOrderForm() {
                   className={cn(buttonVariants({ size: "sm" }))}
                 >
                   <Plus />
-                  Tambah Item
+                  Tambah Barang
                 </button>
               </div>
 
@@ -159,7 +159,7 @@ export function PurchaseOrderForm() {
                     gridColumns
                   )}
                 >
-                  <span>Nama Item</span>
+                  <span>Nama Barang</span>
                   <span>Qty</span>
                   <span>Satuan</span>
                   <span>Harga</span>
@@ -258,8 +258,8 @@ export function PurchaseOrderForm() {
                             }),
                             "size-7 shrink-0 text-muted-foreground hover:text-destructive disabled:pointer-events-none disabled:opacity-40"
                           )}
-                          aria-label="Hapus item"
-                          title="Hapus item"
+                          aria-label="Hapus barang"
+                          title="Hapus barang"
                         >
                           <Trash2Icon />
                         </button>

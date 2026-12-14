@@ -45,7 +45,9 @@ export function RoleHeader({
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.message || "Gagal menyimpan data moving");
+        throw new Error(
+          result.error || result.message || "Gagal menghapus peran",
+        );
       }
 
       successDelete();
@@ -63,8 +65,7 @@ export function RoleHeader({
         <div className="flex items-center gap-2">
           <h2 className="text-lg sm:text-xl font-bold">{activeRole?.name}</h2>
           <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-600 border border-blue-200">
-            {activeRole?.permissions.length || 0} Akses Aktif
-          </span>
+            {activeRole?.permissions.length || 0} Akses Aktif          </span>
         </div>
         <p className="text-xs text-zinc-500 mt-0.5">{activeRole?.description}</p>
       </div>
@@ -75,7 +76,7 @@ export function RoleHeader({
           (confirmCancel ? (
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs text-muted-foreground">
-                Batalkan transaksi ini?
+                Hapus peran ini?
               </span>
               <Button
                 type="button"
@@ -109,7 +110,7 @@ export function RoleHeader({
               disabled={loading}
             >
               <Trash className="size-4" />
-              Hapus Role
+              Hapus Peran
             </Button>
           ))}
 

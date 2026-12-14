@@ -2,6 +2,7 @@ import { requireChangedPassword } from "@/lib/api-password-guard";
 import { getSession } from "@/lib/auth";
 import { Prisma } from "@/lib/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
+import { can } from "@/lib/rbac";
 import { UpdateStockInStatusSchema } from "@/lib/types/stock-in-types";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -70,6 +71,10 @@ export async function GET(
     return NextResponse.json({ error: "Harap login ulang" }, { status: 401 });
   }
 
+  if (!can(session.permissions, "STOCKIN:VIEW")) {
+    return NextResponse.json({ error: "Tidak memiliki izin" }, { status: 403 });
+  }
+
   const { id } = await params;
 
   try {
@@ -117,25 +122,50 @@ export async function PUT(
   }
 
   const { status } = parsed.data;
+  const requiredPermission =
+    status === "RECEIVED" ? "STOCKIN:RECEIVED" : "STOCKIN:CANCELLED";
+
+  if (!can(session.permissions, requiredPermission)) {
+    return NextResponse.json({ error: "Tidak memiliki izin" }, { status: 403 });
+  }
+
   const now = new Date();
 
   try {
-    const stockIn = await prisma.stockIn.update({
-      where: { id },
-      data: {
-        status,
-        ...(status === "RECEIVED" && {
-          receivedAt: now,
-        }),
-        ...(status === "CANCELLED" && {
-          cancelledById: session.user.id,
-          cancelledAt: now,
-        }),
-      },
-      include: stockInInclude,
+    const stockIn = await prisma.$transaction(async (tx) => {
+      const existing = await tx.stockIn.findUniqueOrThrow({
+        where: { id },
+        select: { status: true },
+      });
+
+      if (existing.status !== "PENDING") {
+        throw new StockInNotPendingError();
+      }
+
+      return tx.stockIn.update({
+        where: { id },
+        data: {
+          status,
+          ...(status === "RECEIVED" && {
+            receivedAt: now,
+          }),
+          ...(status === "CANCELLED" && {
+            cancelledById: session.user.id,
+            cancelledAt: now,
+          }),
+        },
+        include: stockInInclude,
+      });
     });
 
-    return NextResponse.json(stockIn);
+    return NextResponse.json({
+      success: true,
+      message:
+        status === "RECEIVED"
+          ? "Barang masuk berhasil diterima"
+          : "Barang masuk berhasil dibatalkan",
+      data: stockIn,
+    });
   } catch (error) {
     return handleError(error, "Gagal memperbarui status barang masuk");
   }

@@ -119,10 +119,10 @@ export default function StockInFormDialog({
         throw new Error(result?.error || "Gagal menyimpan data barang masuk");
       }
 
-      toast.success("Success", {
+      toast.success("Berhasil", {
         description: stockIn
-          ? "Barang masuk berhasil diperbarui!"
-          : "Barang masuk berhasil dibuat!",
+          ? "Barang masuk berhasil diperbarui."
+          : "Barang masuk berhasil dibuat.",
       });
       await handleClose(true);
     } catch (err: unknown) {
@@ -151,10 +151,10 @@ export default function StockInFormDialog({
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
             <h2 id="stock-in-form-title" className="text-lg font-semibold">
-              {stockIn ? "Edit Barang Masuk" : "Tambah Barang Masuk"}
+              {stockIn ? "Ubah Barang Masuk" : "Tambah Barang Masuk"}
             </h2>
             <p className="text-xs text-muted-foreground">
-              Satu transaksi dapat berisi beberapa item.
+              Satu transaksi dapat berisi beberapa barang.
             </p>
           </div>
           <Button
@@ -182,9 +182,9 @@ export default function StockInFormDialog({
 
         <Field className="mt-4">
           <div className="flex items-center justify-between">
-            <FieldLabel>Item</FieldLabel>
+            <FieldLabel>Barang</FieldLabel>
             <span className="text-[11px] text-muted-foreground tabular-nums">
-              {filledLines.length} item ·{" "}
+              {filledLines.length} barang ·{" "}
               {filledLines.reduce((sum, line) => sum + parseInt(line.qty), 0)}{" "}
               unit
             </span>
@@ -212,14 +212,14 @@ export default function StockInFormDialog({
                     autoHighlight
                   >
                     <ComboboxInput
-                      aria-label={`Item baris ${index + 1}`}
-                      placeholder="Cari item…"
+                      aria-label={`Barang baris ${index + 1}`}
+                      placeholder="Cari barang…"
                       showClear={Boolean(line.itemId)}
                       className="h-8 w-full min-w-0 flex-1 [&>input]:text-xs"
                     />
 
                     <ComboboxContent>
-                      <ComboboxEmpty>Tidak ada item cocok.</ComboboxEmpty>
+                      <ComboboxEmpty>Tidak ada barang cocok.</ComboboxEmpty>
                       <ComboboxList>
                         {(option) => (
                           <ComboboxItem
@@ -267,7 +267,7 @@ export default function StockInFormDialog({
 
           {hasDuplicateItem && (
             <p className="mt-2 text-xs text-destructive">
-              Item yang sama tidak boleh dipilih dua kali.
+              Barang yang sama tidak boleh dipilih dua kali.
             </p>
           )}
         </Field>
@@ -282,7 +282,7 @@ export default function StockInFormDialog({
             }
           >
             <Plus className="size-3.5" />
-            Tambah Item
+            Tambah Barang
           </Button>
         </div>
 

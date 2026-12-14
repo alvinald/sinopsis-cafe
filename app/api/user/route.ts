@@ -71,7 +71,7 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     console.error("Error fetching roles:", error);
     return NextResponse.json(
-      { error: "Gagal mengambil data role" },
+      { error: "Gagal mengambil data peran" },
       { status: 500 },
     );
   }
@@ -106,7 +106,6 @@ export async function POST(request: NextRequest) {
     const userId = crypto.randomUUID();
     const now = new Date();
 
-    console.log(userId);
 
     // 3. Simpan ke tabel User dan Account sekaligus
     const newUser = await prisma.$transaction(async (tx) => {
@@ -139,7 +138,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: "User berhasil dibuat",
+      message: "Pengguna berhasil dibuat",
       data: newUser,
     });
   } catch (error) {
@@ -154,7 +153,7 @@ export async function POST(request: NextRequest) {
       }
       if (error.code === "P2003") {
         return NextResponse.json(
-          { success: false, message: "Jabatan atau Role tidak ditemukan" },
+          { success: false, message: "Jabatan atau peran tidak ditemukan" },
           { status: 400 },
         );
       }
@@ -182,7 +181,6 @@ export async function PUT(request: NextRequest) {
 
   const body = await request.json().catch(() => null);
 
-  console.log(body);
 
   const parsed = UpdateUserRequestSchema.safeParse(body);
 
@@ -218,7 +216,7 @@ export async function PUT(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: "User berhasil diubah",
+      message: "Pengguna berhasil diubah",
       data: userUpdated,
     });
   } catch (error) {
@@ -233,7 +231,7 @@ export async function PUT(request: NextRequest) {
       }
       if (error.code === "P2003") {
         return NextResponse.json(
-          { success: false, message: "Jabatan atau Role tidak ditemukan" },
+          { success: false, message: "Jabatan atau peran tidak ditemukan" },
           { status: 400 },
         );
       }

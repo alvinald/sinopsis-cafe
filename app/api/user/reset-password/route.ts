@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
 
     if (!user) {
       return NextResponse.json(
-        { success: false, message: "User tidak ditemukan" },
+        { success: false, message: "Pengguna tidak ditemukan" },
         { status: 404 },
       );
     }
@@ -69,7 +69,7 @@ export async function POST(request: NextRequest) {
 
     if (!account) {
       return NextResponse.json(
-        { success: false, message: "Akun credential tidak ditemukan" },
+        { success: false, message: "Kredensial akun tidak ditemukan" },
         { status: 404 },
       );
     }
@@ -86,7 +86,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: "Password berhasil direset ke password default",
+      message: "Kata sandi berhasil diatur ulang ke kata sandi default",
     });
   } catch (error) {
     console.error("Error resetting user password:", error);
@@ -96,13 +96,13 @@ export async function POST(request: NextRequest) {
       error.code === "P2025"
     ) {
       return NextResponse.json(
-        { success: false, message: "Akun credential tidak ditemukan" },
+        { success: false, message: "Kredensial akun tidak ditemukan" },
         { status: 404 },
       );
     }
 
     return NextResponse.json(
-      { success: false, message: "Gagal mereset password user" },
+      { success: false, message: "Gagal mengatur ulang kata sandi pengguna" },
       { status: 500 },
     );
   }

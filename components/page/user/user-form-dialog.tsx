@@ -92,7 +92,7 @@ export function UserFormDialog({
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
             <h2 id="user-form-title" className="text-lg font-semibold">
-              {user ? "Edit User" : "Tambah Pengguna"}
+              {user ? "Ubah Pengguna" : "Tambah Pengguna"}
             </h2>
             <p className="text-xs text-muted-foreground">
               {user
@@ -144,7 +144,7 @@ export function UserFormDialog({
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-1">
               <Field>
-                <FieldLabel htmlFor="user-title">Jabatan</FieldLabel>
+                <FieldLabel htmlFor="user-job">Jabatan</FieldLabel>
                 <Select
                   value={jobTitle}
                   onValueChange={(value) => setJobTitle(value ?? "")}
@@ -169,10 +169,10 @@ export function UserFormDialog({
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field>
-                <FieldLabel htmlFor="user-role">Role</FieldLabel>
+                <FieldLabel htmlFor="user-role">Peran</FieldLabel>
                 <Select
                   value={role}
-                  onValueChange={(value) => setRole(value ?? "Staff")}
+                  onValueChange={(value) => setRole(value ?? "")}
                   items={roles?.map((item) => ({
                     value: item.id,
                     label: item.name,
@@ -201,14 +201,11 @@ export function UserFormDialog({
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem key={"-"} value="">
-                      --Pilih--
-                    </SelectItem>
                     <SelectItem key={"ACTIVE"} value="ACTIVE">
-                      Active
+                      Aktif
                     </SelectItem>
                     <SelectItem key={"INACTIVE"} value="INACTIVE">
-                      Inactive
+                      Nonaktif
                     </SelectItem>
                   </SelectContent>
                 </Select>

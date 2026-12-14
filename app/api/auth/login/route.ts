@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
 
   if (!parsed.success) {
     return NextResponse.json(
-      { success: false, message: "Email atau password tidak valid" },
+      { success: false, message: "Email atau kata sandi tidak valid" },
       { status: 400 },
     );
   }
@@ -49,7 +49,7 @@ export async function POST(request: NextRequest) {
     !(await verifyPassword(passwordHash, parsed.data.password))
   ) {
     return NextResponse.json(
-      { success: false, message: "Email atau password salah" },
+      { success: false, message: "Email atau kata sandi salah" },
       { status: 401 },
     );
   }

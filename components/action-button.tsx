@@ -21,7 +21,7 @@ import { useState } from "react";
 export const EditButton = ({
   href,
   onClick,
-  label = "Edit",
+  label = "Ubah",
 }: {
   href?: string;
   onClick?: () => void;
@@ -52,8 +52,8 @@ export const DetailButton = ({ href }: { href: string }) => {
         variant="ghost"
         size="icon"
         className="size-8 text-muted-foreground hover:text-foreground"
-        aria-label="Detail item"
-        title="Detail item"
+        aria-label="Lihat detail"
+        title="Lihat detail"
       >
         <ListIcon />
       </Button>
@@ -83,7 +83,7 @@ export const DeleteButton = ({
       await onDelete(); // panggil handleDelete page (fetch DELETE)
       setOpen(false); // ✅ sukses → tutup dialog
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to delete");
+      setError(err instanceof Error ? err.message : "Gagal menghapus");
       // ❌ gagal → dialog tetap terbuka, error tampil di dalamnya
     } finally {
       setDeleting(false);
@@ -147,7 +147,7 @@ export const ApproveButton = ({
       await onApprove();
       setOpen(false);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to approve");
+      setError(err instanceof Error ? err.message : "Gagal menyetujui");
     } finally {
       setApproving(false);
     }
@@ -167,11 +167,11 @@ export const ApproveButton = ({
               withLabel ||
                 "size-8 text-muted-foreground hover:text-emerald-600",
             )}
-            aria-label="Approve"
-            title="Approve"
+            aria-label="Setujui"
+            title="Setujui"
           >
             <CheckIcon />
-            {withLabel && <span>Approve</span>}
+            {withLabel && <span>Setujui</span>}
           </button>
         }
       />
@@ -180,18 +180,18 @@ export const ApproveButton = ({
           <AlertDialogMedia className="bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-500">
             <CheckIcon />
           </AlertDialogMedia>
-          <AlertDialogTitle>Approve?</AlertDialogTitle>
+          <AlertDialogTitle>Setujui?</AlertDialogTitle>
           <AlertDialogDescription>
-            This will approve this purchase order.
+            Tindakan ini akan menyetujui purchase order.
           </AlertDialogDescription>
           {error != null && (
             <div className="text-sm text-destructive">{error}</div>
           )}
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel variant="outline">Cancel</AlertDialogCancel>
+          <AlertDialogCancel variant="outline">Batal</AlertDialogCancel>
           <AlertDialogAction disabled={approving} onClick={handleApprove}>
-            {approving ? "Approving..." : "Approve"}
+            {approving ? "Menyetujui..." : "Setujui"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

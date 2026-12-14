@@ -9,11 +9,14 @@ import { StockInDetailDialog } from "@/components/page/stock-in/stock-in-detail-
 import StockInFormDialog from "@/components/page/stock-in/stock-in-form-dialog";
 import StatusTabs from "@/components/page/stock-in/status-tabs";
 import { Button } from "@/components/ui/button";
+import { useSession } from "@/lib/auth-client";
 import { exportToExcel } from "@/lib/export-excel";
+import { can } from "@/lib/rbac";
 import { Item } from "@/lib/types/item-types";
 import { StockIn, StockInStatus } from "@/lib/types/stock-in-types";
 import { endOfDay, format, parseISO, startOfDay, subMonths } from "date-fns";
 import { Plus } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
@@ -62,7 +65,27 @@ export default function StockInPage() {
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   const [selectedStockIn, setSelectedStockIn] = useState<StockIn | null>(null);
 
+  const router = useRouter();
+  const { data: session, isPending } = useSession();
+
   useEffect(() => {
+    if (isPending) return;
+
+    if (!session) {
+      router.replace("/login");
+      return;
+    }
+
+    if (!can(session.permissions, "STOCKIN:VIEW")) {
+      router.replace("/forbidden");
+    }
+  }, [isPending, session, router]);
+
+  useEffect(() => {
+    if (isPending || !session || !can(session.permissions, "STOCKIN:VIEW")) {
+      return;
+    }
+
     let active = true;
 
     async function fetchData() {
@@ -76,7 +99,7 @@ export default function StockInPage() {
           throw new Error("Gagal mengambil data barang masuk");
         }
         if (!itemsResponse.ok) {
-          throw new Error("Gagal mengambil data item");
+          throw new Error("Gagal mengambil data barang");
         }
 
         const [stockInData, itemsData] = await Promise.all([
@@ -100,7 +123,7 @@ export default function StockInPage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [isPending, session]);
 
   const filteredStockIns = useMemo(() => {
     const fromDate = dateRange.from
@@ -187,7 +210,7 @@ export default function StockInPage() {
         : "Periode: Semua tanggal";
 
     exportToExcel({
-      fileName: `stock-in_${dateRange.from || "all"}_${dateRange.to || "all"}`,
+      fileName: `barang-masuk_${dateRange.from || "semua"}_${dateRange.to || "semua"}`,
       sheets: [
         {
           sheetName: "Barang Masuk",
@@ -201,7 +224,7 @@ export default function StockInPage() {
             { header: "Status", key: "status", width: 12, align: "center" },
             { header: "Dibuat Oleh", key: "dibuatOleh", width: 20 },
             { header: "Catatan", key: "catatan", width: 30 },
-            { header: "Item", key: "item", width: 28 },
+            { header: "Barang", key: "item", width: 28 },
             { header: "Qty", key: "qty", width: 8, align: "right", format: "number" },
             { header: "Satuan", key: "satuan", width: 10, align: "center" },
           ],
@@ -209,7 +232,7 @@ export default function StockInPage() {
       ],
     });
 
-    toast.success("Export berhasil", {
+    toast.success("Ekspor berhasil", {
       description: `${filteredStockIns.length} transaksi diekspor.`,
     });
   }
@@ -221,7 +244,7 @@ export default function StockInPage() {
     ]);
 
     if (!stockInResponse.ok) throw new Error("Gagal mengambil data barang masuk");
-    if (!itemsResponse.ok) throw new Error("Gagal mengambil data item");
+    if (!itemsResponse.ok) throw new Error("Gagal mengambil data barang");
 
     const [stockInData, itemsData] = await Promise.all([
       stockInResponse.json() as Promise<StockIn[]>,
@@ -279,11 +302,12 @@ export default function StockInPage() {
       }
 
       await refreshData();
-      toast.success(
-        status === "RECEIVED"
-          ? "Barang masuk berhasil diterima"
-          : "Barang masuk berhasil dibatalkan",
-      );
+      toast.success("Berhasil", {
+        description:
+          status === "RECEIVED"
+            ? "Barang masuk berhasil diterima."
+            : "Barang masuk berhasil dibatalkan.",
+      });
       setIsDetailOpen(false);
       closeConfirm();
       setSelectedStockIn(null);
@@ -296,7 +320,7 @@ export default function StockInPage() {
     }
   }
 
-  if (loading) {
+  if (isPending || loading) {
     return <LoadingScreen />;
   }
 
@@ -308,15 +332,17 @@ export default function StockInPage() {
           title="Barang Masuk"
           description="Kelola transaksi barang masuk dan penambahan stok."
           actions={
-            <Button
-              onClick={() => openForm(null)}
-              size="sm"
-              className="w-full sm:w-auto"
-              disabled={actionLoading}
-            >
-              <Plus className="size-4" />
-              Tambah Barang Masuk
-            </Button>
+            can(session?.permissions, "STOCKIN:CREATE") ? (
+              <Button
+                onClick={() => openForm(null)}
+                size="sm"
+                className="w-full sm:w-auto"
+                disabled={actionLoading}
+              >
+                <Plus className="size-4" />
+                Tambah Barang Masuk
+              </Button>
+            ) : undefined
           }
         />
 
@@ -349,12 +375,15 @@ export default function StockInPage() {
               stockIn={stockIn}
               onOpen={() => openDetail(stockIn)}
               onEdit={
-                stockIn.status === "PENDING"
+                stockIn.status === "PENDING" &&
+                can(session?.permissions, "STOCKIN:UPDATE")
                   ? () => openForm(stockIn)
                   : undefined
               }
               onReceive={
-                stockIn.status === "PENDING" && !actionLoading
+                stockIn.status === "PENDING" &&
+                !actionLoading &&
+                can(session?.permissions, "STOCKIN:RECEIVED")
                   ? () => requestReceive(stockIn)
                   : undefined
               }
@@ -382,6 +411,7 @@ export default function StockInPage() {
         <StockInDetailDialog
           stockIn={selectedStockIn}
           loading={actionLoading}
+          canCancel={can(session?.permissions, "STOCKIN:CANCELLED")}
           onClose={() => {
             setIsDetailOpen(false);
             setSelectedStockIn(null);

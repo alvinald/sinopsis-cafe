@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/logo";
 
 const navLinks = [
-  { to: "/", label: "Home" },
+  { to: "/", label: "Beranda" },
   { to: "/menu", label: "Menu" },
 ];
 
@@ -155,13 +155,13 @@ export function PublicFooter() {
                 Jl. Mawar Luar No.20, RT.9/RW.12, Lagoa, Kec. Koja Jakarta
                 Utara, Indonesia
               </li>
-              <li className="pt-1">Everyday: 12:00 – 00:00</li>
+              <li className="pt-1">Setiap Hari: 12.00 – 00.00</li>
             </ul>
           </div>
         </div>
 
         <div className="mt-10 border-t border-stone-800 pt-6 text-center text-xs text-stone-600">
-          © {new Date().getFullYear()} Sinopsis Coffee. All rights reserved.
+          © {new Date().getFullYear()} Sinopsis Coffee. Seluruh hak cipta dilindungi.
         </div>
       </div>
     </footer>

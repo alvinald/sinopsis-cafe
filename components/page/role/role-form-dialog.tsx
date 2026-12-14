@@ -5,7 +5,7 @@ import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { CreateRoleRequest } from "@/lib/types/role-types";
-import { X } from "lucide-react";
+import { X, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -20,8 +20,11 @@ export const RoleFormDialog = ({
 }) => {
   const [newRoleName, setNewRoleName] = useState<string>("");
   const [newRoleDesc, setNewRoleDesc] = useState<string>("");
+  const [submitting, setSubmitting] = useState<boolean>(false);
 
   async function handleCreateRole() {
+    if (submitting) return;
+    setSubmitting(true);
     setLoading(true);
     try {
       const body: CreateRoleRequest = {
@@ -40,10 +43,11 @@ export const RoleFormDialog = ({
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.message || "Gagal menyimpan data moving");
+        throw new Error(
+          result.error || result.message || "Gagal menyimpan data peran",
+        );
       }
 
-      console.log("Response Data:", result.data);
       successCreate(result.data.id);
       return result.data;
     } catch (error) {
@@ -51,6 +55,7 @@ export const RoleFormDialog = ({
 
       toast.error(error instanceof Error ? error.message : "Terjadi kesalahan");
     } finally {
+      setSubmitting(false);
       setLoading(false);
     }
   }
@@ -70,10 +75,10 @@ export const RoleFormDialog = ({
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
             <h2 id="create-role-title" className="text-lg font-semibold">
-              Tambah Role Baru
+              Tambah Peran Baru
             </h2>
             <p className="text-xs text-muted-foreground">
-              Tambahkan role dan deskripsi akses pengguna.
+              Tambahkan peran dan deskripsi akses pengguna.
             </p>
           </div>
 
@@ -96,7 +101,7 @@ export const RoleFormDialog = ({
           className="space-y-4"
         >
           <Field>
-            <FieldLabel htmlFor="role-name">Nama Role</FieldLabel>
+            <FieldLabel htmlFor="role-name">Nama Peran</FieldLabel>
             <Input
               id="role-name"
               type="text"
@@ -118,7 +123,7 @@ export const RoleFormDialog = ({
               type="text"
               value={newRoleDesc}
               onChange={(event) => setNewRoleDesc(event.target.value)}
-              placeholder="Misalnya: Meninjau laporan dan approval"
+              placeholder="Misalnya: Meninjau laporan dan persetujuan"
               className="h-10"
             />
           </Field>
@@ -135,8 +140,15 @@ export const RoleFormDialog = ({
               Batal
             </Button>
 
-            <Button type="submit" size="sm">
-              Buat Role
+            <Button type="submit" size="sm" disabled={submitting}>
+              {submitting ? (
+                <>
+                  <Loader2 className="size-4 animate-spin" />
+                  Menyimpan...
+                </>
+              ) : (
+                "Buat Peran"
+              )}
             </Button>
           </div>
         </form>

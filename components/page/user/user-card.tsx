@@ -1,7 +1,4 @@
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Department } from "@/lib/types/department-types";
-import { Role } from "@/lib/types/role-types";
 import { UsersList } from "@/lib/types/user-types";
 import { Building2 } from "lucide-react";
 import { ReactNode } from "react";
@@ -31,13 +28,13 @@ const UserCard = ({
               {user.jobTitle?.name}
             </p>
           </div>
-          {renderRoleBadge(user.role?.name ?? "No Akses")}
+          {renderRoleBadge(user.role?.name ?? "Tanpa Akses")}
         </div>
 
         <div className="pt-2 mt-auto border-t flex items-center justify-between text-xs text-muted-foreground">
           <div className="flex items-center gap-1.5">
             <Building2 className="w-3.5 h-3.5" />
-            <span>{user.department?.name ?? "Board Of Director"}</span>
+            <span>{user.department?.name ?? "Belum ada departemen"}</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span

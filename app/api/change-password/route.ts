@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
 
     if (!account?.password) {
       return NextResponse.json(
-        { success: false, message: "Akun credential tidak ditemukan" },
+        { success: false, message: "Kredensial akun tidak ditemukan" },
         { status: 404 },
       );
     }
@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
 
     if (!isValid) {
       return NextResponse.json(
-        { success: false, message: "Password saat ini salah" },
+        { success: false, message: "Kata sandi saat ini salah" },
         { status: 403 },
       );
     }
@@ -73,7 +73,7 @@ export async function POST(request: NextRequest) {
     const refreshed = await buildSession(session.user.id);
     const response = NextResponse.json({
       success: true,
-      message: "Password berhasil diubah",
+      message: "Kata sandi berhasil diubah",
     });
 
     if (refreshed) {
@@ -88,7 +88,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error("Error changing password:", error);
     return NextResponse.json(
-      { success: false, message: "Gagal mengubah password" },
+      { success: false, message: "Gagal mengubah kata sandi" },
       { status: 500 },
     );
   }

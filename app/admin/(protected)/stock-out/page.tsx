@@ -47,7 +47,7 @@ const STATUS_META: Record<
   },
   CANCELLED: {
     label: "Dibatalkan",
-    hint: "Stock out dibatalkan, barang tidak diproses",
+    hint: "Barang keluar dibatalkan, barang tidak diproses",
     dot: "bg-red-500",
     badge: "border-red-200 bg-red-50 text-red-700",
   },
@@ -109,10 +109,10 @@ export default function StockOutPage() {
       ]);
 
       if (!stockOutsResponse.ok) {
-        throw new Error("Gagal mengambil data stock-out");
+        throw new Error("Gagal mengambil data barang keluar");
       }
       if (!itemsResponse.ok) {
-        throw new Error("Gagal mengambil data item");
+        throw new Error("Gagal mengambil data barang");
       }
 
       const [stockOutsData, itemsData] = await Promise.all([
@@ -191,7 +191,7 @@ export default function StockOutPage() {
       { header: "No", key: "no", width: 6 },
       { header: "Tanggal", key: "tanggalDibuat", width: 20 },
       { header: "Nomor", key: "nomor", width: 22 },
-      { header: "Item", key: "item", width: 28 },
+      { header: "Barang", key: "item", width: 28 },
       { header: "Qty", key: "qty", width: 8 },
       { header: "Satuan", key: "satuan", width: 10 },
       { header: "Catatan", key: "catatan", width: 30 },
@@ -263,7 +263,7 @@ export default function StockOutPage() {
         : "Periode: Semua tanggal";
 
     exportToExcel({
-      fileName: `stock-out_${dateRange.from || "all"}_${dateRange.to || "all"}`,
+      fileName: `barang-keluar_${dateRange.from || "semua"}_${dateRange.to || "semua"}`,
       sheets: statusOrder.map((status) => ({
         sheetName: STATUS_META[status].label,
         title: `Barang Keluar - ${STATUS_META[status].label}`,
@@ -279,7 +279,7 @@ export default function StockOutPage() {
       })),
     });
 
-    toast.success("Export berhasil", {
+    toast.success("Ekspor berhasil", {
       description: `${filteredStockOuts.length} transaksi diekspor ke 4 sheet.`,
     });
   }
@@ -345,12 +345,14 @@ export default function StockOutPage() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.message || "Gagal menyimpan data stock-out");
+        throw new Error(
+          result.error || result.message || "Gagal memperbarui data barang keluar",
+        );
       }
 
       await fetchData();
 
-      toast.success("Success", { description: "Status berhasil diperbarui." });
+      toast.success("Berhasil", { description: "Status berhasil diperbarui." });
       closeConfirm();
       return result.data;
     } catch (err: unknown) {
@@ -381,12 +383,14 @@ export default function StockOutPage() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.message || "Gagal menyimpan data stock-out");
+        throw new Error(
+          result.error || result.message || "Gagal memperbarui data barang keluar",
+        );
       }
 
       await fetchData();
 
-      toast.success("Success", { description: "Status berhasil diperbarui." });
+      toast.success("Berhasil", { description: "Status berhasil diperbarui." });
       setIsDetailOpen(false);
       setSelectedStockOut(null);
       return result.data;
@@ -407,8 +411,8 @@ export default function StockOutPage() {
       <div className="w-full px-4 lg:px-6">
         <PageHeader
           className="mb-4"
-          title="Stock-out"
-          description="Kelola stock-out dari gudang ke lokasi cafe."
+          title="Barang Keluar"
+          description="Kelola pengeluaran barang dari gudang ke lokasi cafe."
           actions={
             <Button
               onClick={() => openForm(null)}
@@ -416,7 +420,7 @@ export default function StockOutPage() {
               className="w-full sm:w-auto"
             >
               <Plus className="size-4" />
-              Buat Stock-out
+              Buat Barang Keluar
             </Button>
           }
         />

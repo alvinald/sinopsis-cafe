@@ -46,7 +46,7 @@ export async function seedPermissions(prisma: PrismaClient) {
   });
 
   permissionCreate.push({
-    resource: "STOCKOUT",
+    resource: "STOCKIN",
     action: "VIEW",
   });
 

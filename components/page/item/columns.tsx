@@ -39,7 +39,7 @@ export function createItemColumns({
     }),
     columnHelper.accessor("name", {
       header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="Nama Item" />
+        <DataTableColumnHeader column={column} title="Nama Barang" />
       ),
       cell: ({ row }) => (
         <span className="font-medium">{row.original.name}</span>
@@ -102,7 +102,7 @@ export function createItemColumns({
         <div className="flex items-center justify-end gap-1">
           {canEdit && (
             <EditButton
-              label="Edit item"
+              label="Ubah barang"
               onClick={() => onEdit(row.original)}
             />
           )}
@@ -110,7 +110,7 @@ export function createItemColumns({
             <DeleteButton
               label="Hapus item"
               title={`Hapus ${row.original.name}?`}
-              description="Item akan dihapus permanen dari daftar item."
+              description="Barang akan dihapus permanen dari daftar barang."
               onDelete={() => onDelete(row.original)}
             />
           )}

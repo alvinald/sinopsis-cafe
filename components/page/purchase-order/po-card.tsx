@@ -66,9 +66,9 @@ const STATUS_BADGE: Record<
   PurchaseOrderStatus,
   { label: string; variant: "default" | "secondary" | "destructive" }
 > = {
-  pending: { label: "Pending", variant: "secondary" },
-  approved: { label: "Approved", variant: "default" },
-  rejected: { label: "Rejected", variant: "destructive" },
+  pending: { label: "Menunggu", variant: "secondary" },
+  approved: { label: "Disetujui", variant: "default" },
+  rejected: { label: "Ditolak", variant: "destructive" },
 }
 
 const numberFormat = new Intl.NumberFormat("id-ID", {
@@ -141,7 +141,7 @@ export function PurchaseOrderCards({
     <div>
       <div className="flex items-center justify-between gap-3 py-4">
         <Input
-          placeholder="Cari purchase order..."
+          placeholder="Cari pesanan pembelian..."
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           className="max-w-sm"
@@ -151,13 +151,13 @@ export function PurchaseOrderCards({
           className={cn(buttonVariants({ size: "sm" }))}
         >
           <Plus />
-          Tambah PO
+          Tambah Pesanan
         </Link>
       </div>
 
       {filtered.length === 0 ? (
         <div className="py-24 text-center text-sm text-muted-foreground">
-          Tidak ada purchase order yang cocok.
+          Tidak ada pesanan pembelian yang cocok.
         </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-3">
@@ -176,7 +176,7 @@ export function PurchaseOrderCards({
                 </CardHeader>
                 <CardContent className="flex flex-col gap-3">
                   <Field label="Total" value={formatIDR(transaction.total)} />
-                  <Field label="User" value={transaction.createdBy} />
+                  <Field label="Pengguna" value={transaction.createdBy} />
                   <Field label="Keterangan" value={transaction.description} />
                   <div className="space-y-1">
                     <div className="text-xs text-muted-foreground">

@@ -269,7 +269,11 @@ export async function POST(request: NextRequest) {
       return tx.x.findUniqueOrThrow({ where: { id }, include: xInclude });
     });
 
-    return NextResponse.json(created);
+    return NextResponse.json({
+      success: true,
+      message: "Data berhasil disimpan",
+      data: created,
+    });
   } catch (error) {
     return handleError(error, "Gagal menyimpan data ...");
   }
@@ -286,8 +290,10 @@ Aturan turunan:
 - Parsing body: `await request.json().catch(() => null)` lalu
   `schema.safeParse(body)`; gagal → 400 `"Data tidak valid"` + `details`.
 - Operasi multi-tabel memakai `prisma.$transaction`.
-- Respons sukses: `NextResponse.json(data)` langsung (list/objek), konsisten
-  dengan `stock-in`. Respons gagal selalu `{ error: "<pesan Indonesia>" }`
+- Respons sukses: `GET` mengembalikan data langsung
+  (`NextResponse.json(data)`), sedangkan `POST`/`PUT`/`DELETE` mengembalikan
+  envelope `{ success: true, message, data }` dengan `message` berbahasa
+  Indonesia. Respons gagal selalu `{ error: "<pesan Indonesia>" }`
   (tambahkan `details` hanya untuk validasi). Jangan mengembalikan pesan
   berbahasa Inggris.
 - Kode status: `400` validasi, `401` belum login, `403` tanpa izin, `404`
@@ -306,7 +312,7 @@ Aturan turunan:
 
 - `components/app-sidebar.tsx` adalah satu-satunya sumber menu.
 - Semua `name`/`title` item menu dan label grup wajib bahasa Indonesia:
-  `Dasbor`, grup `Operasional`, `Barang`, `Barang Masuk`, `Barang Keluar`,
+  `Dasbor`, grup `Persediaan`, `Barang`, `Barang Masuk`, `Barang Keluar`,
   `Laporan Stok`, grup `Karyawan`, `Jadwal`, grup `Pengaturan`, `Pengguna`,
   `Peran`.
 - Grup menu: `title` + `icon` + daftar `items`; item aktif dihitung dari

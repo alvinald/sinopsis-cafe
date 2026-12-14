@@ -51,7 +51,6 @@ export async function GET() {
   const json = (await res.json()) as ExternalMenuEnvelope;
   const rawItems = json?.data?.items ?? [];
 
-  console.log(rawItems);
 
   const items: MenuItem[] = rawItems.map((raw) => {
     // Harga tertinggi dari semua varian (mis. Regular 20K, Large 30K → 30K).

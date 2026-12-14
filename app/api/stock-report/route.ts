@@ -1,9 +1,19 @@
+import { requireChangedPassword } from "@/lib/api-password-guard";
+import { getSession } from "@/lib/auth";
 import { getStockReportByDateRange } from "@/lib/stock-checkpoint";
 import { StockReportQuerySchema } from "@/lib/types/stock-report-types";
 import { format } from "date-fns";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(request: NextRequest) {
+  const guard = await requireChangedPassword(request);
+  if (guard) return guard;
+  const session = await getSession();
+
+  if (!session) {
+    return NextResponse.json({ error: "Harap login ulang" }, { status: 401 });
+  }
+
   try {
     const { searchParams } = new URL(request.url);
 
@@ -15,8 +25,8 @@ export async function GET(request: NextRequest) {
     if (!parsed.success) {
       return NextResponse.json(
         {
-          message: "Parameter tanggal tidak valid",
-          errors: parsed.error.flatten().fieldErrors,
+          error: "Parameter tanggal tidak valid",
+          details: parsed.error.flatten().fieldErrors,
         },
         { status: 400 },
       );
@@ -38,9 +48,9 @@ export async function GET(request: NextRequest) {
       },
     });
   } catch (error) {
-    console.error("[GET /api/reports/stock] Error:", error);
+    console.error("[GET /api/stock-report] Error:", error);
     return NextResponse.json(
-      { message: "Gagal mengambil laporan stok" },
+      { error: "Gagal mengambil laporan stok" },
       { status: 500 },
     );
   }

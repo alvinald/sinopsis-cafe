@@ -19,7 +19,6 @@ import { toast } from "sonner";
 
 export default function RolePermissionPage() {
   const [loading, setLoading] = useState<boolean>(false);
-  const [updatedData, setUpdatedData] = useState<boolean>(false);
   const [roles, setRoles] = useState<RoleWithPermissions[]>([]);
   const [permissions, setPermissions] = useState<Permission[]>([]);
 
@@ -52,7 +51,7 @@ export default function RolePermissionPage() {
     setIsModalOpen(false);
     const data = await fetchRoles();
     selectRole(roleId, data);
-    toast.success("Success", { description: "Data berhasil dibuat!" });
+    toast.success("Berhasil", { description: "Data peran berhasil dibuat." });
   };
 
   const successDelete = async () => {
@@ -62,7 +61,7 @@ export default function RolePermissionPage() {
       setActiveRoleId(null);
       setDraftRolePermissionId(null);
     }
-    toast.success("Success", { description: "Data berhasil dihapus!" });
+    toast.success("Berhasil", { description: "Data peran berhasil dihapus." });
   };
 
   // Terima roles sebagai argumen agar tidak bergantung pada state lama
@@ -99,12 +98,16 @@ export default function RolePermissionPage() {
 
       if (!response.ok) {
         throw new Error(
-          result.message || "Gagal menyimpan data role permission",
+          result.error ||
+            result.message ||
+            "Gagal menyimpan izin peran",
         );
       }
 
       await fetchRoles();
-      toast.success("Data berhasil di simpan");
+      toast.success("Berhasil", {
+        description: "Izin peran berhasil disimpan.",
+      });
     } catch (err: unknown) {
       // Type Guard
       const message = err instanceof Error ? err.message : "Terjadi kesalahan";
@@ -119,7 +122,7 @@ export default function RolePermissionPage() {
   const fetchRoles = useCallback(async () => {
     try {
       const response = await fetch(`/api/role`);
-      if (!response.ok) throw new Error("Gagal mengambil data roles");
+      if (!response.ok) throw new Error("Gagal mengambil data peran");
       const data: RoleWithPermissions[] = await response.json();
       setRoles(data);
       return data;
@@ -132,7 +135,7 @@ export default function RolePermissionPage() {
   const fetchPermissions = useCallback(async () => {
     try {
       const response = await fetch(`/api/permission`);
-      if (!response.ok) throw new Error("Gagal mengambil data permissions");
+      if (!response.ok) throw new Error("Gagal mengambil data izin");
       setPermissions(await response.json());
     } catch (error) {
       console.error("Error fetching permissions:", error);
@@ -166,8 +169,8 @@ export default function RolePermissionPage() {
       <div className="w-full px-4 lg:px-6">
         <div className="space-y-3">
           <PageHeader
-            title="Role & Permissions"
-            description="Kelola role dan kontrol hak akses sistem secara intuitif."
+            title="Peran & Izin"
+            description="Kelola peran dan atur hak akses sistem."
           />
 
           {/* MAIN LAYOUT */}

@@ -3,7 +3,6 @@ import { Permission, PermissionByGroup } from "@/lib/types/permission-types";
 import { Dispatch, SetStateAction } from "react";
 
 export function PermissionList({
-  activeRoleId,
   permissions,
   draftRolePermissionId,
   setDraftRolePermissionId,

@@ -19,7 +19,7 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     console.error("Error fetching permissions:", error);
     return NextResponse.json(
-      { error: "Gagal mengambil data permissions" },
+      { error: "Gagal mengambil data izin" },
       { status: 500 },
     );
   }

@@ -8,13 +8,6 @@ import { MenuCard } from "@/components/menu-card";
 import { useMenuItems } from "@/hooks/use-menu-items";
 
 import {
-  Combobox,
-  ComboboxContent,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxList,
-} from "@/components/ui/combobox";
-import {
   Select,
   SelectContent,
   SelectGroup,

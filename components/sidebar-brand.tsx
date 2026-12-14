@@ -1,14 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Coffee } from "lucide-react";
 
 import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import { Logo } from "./logo";
 import Image from "next/image";
 
 export function SidebarBrand() {
@@ -32,7 +30,7 @@ export function SidebarBrand() {
               Sinopsis Coffee
             </span>
             <span className="truncate text-[11px] text-sidebar-foreground/60">
-              Admin Panel
+              Panel Admin
             </span>
           </div>
         </SidebarMenuButton>

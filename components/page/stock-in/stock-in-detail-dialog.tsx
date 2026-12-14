@@ -26,11 +26,13 @@ const STATUS_META: Record<
 export function StockInDetailDialog({
   stockIn,
   loading = false,
+  canCancel = false,
   onClose,
   onUpdateStatus,
 }: {
   stockIn: StockIn;
   loading?: boolean;
+  canCancel?: boolean;
   onClose: () => void;
   onUpdateStatus: (status: StockInStatus) => void | Promise<void>;
 }) {
@@ -136,10 +138,10 @@ export function StockInDetailDialog({
         <div className="mt-4">
           <div className="mb-1.5 flex items-center justify-between">
             <h3 className="text-xs font-medium text-muted-foreground">
-              Item barang masuk
+              Barang masuk
             </h3>
             <span className="text-[11px] text-muted-foreground tabular-nums">
-              {stockIn.items.length} item · {totalQty} unit
+              {stockIn.items.length} barang · {totalQty} unit
             </span>
           </div>
 
@@ -147,7 +149,7 @@ export function StockInDetailDialog({
             <table className="w-full min-w-[420px] text-sm">
               <thead className="bg-muted/50 text-left text-xs text-muted-foreground">
                 <tr>
-                  <th className="px-3 py-2 font-medium">Item</th>
+                  <th className="px-3 py-2 font-medium">Barang</th>
                   <th className="px-3 py-2 font-medium">SKU</th>
                   <th className="px-3 py-2 text-right font-medium">Qty</th>
                 </tr>
@@ -171,6 +173,7 @@ export function StockInDetailDialog({
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4">
           {stockIn.status === "PENDING" &&
+            canCancel &&
             (confirmCancel ? (
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs text-muted-foreground">

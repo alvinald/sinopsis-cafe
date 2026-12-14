@@ -77,7 +77,7 @@ export default function HomePage() {
                   href="#about"
                   className="inline-flex items-center gap-2 rounded-full border border-stone-600 px-7 py-3.5 text-sm font-semibold text-stone-300 transition-all hover:border-stone-400 hover:text-white"
                 >
-                  Our Story
+                  Cerita Kami
                 </a>
               </div>
 
@@ -113,7 +113,7 @@ export default function HomePage() {
               </div>
               <div className="flex items-center gap-2">
                 <Clock size={15} />
-                <span>Everyday: 12:00 – 00:00</span>
+                <span>Setiap Hari: 12.00 – 00.00</span>
               </div>
             </div>
           </div>
@@ -130,7 +130,7 @@ export default function HomePage() {
                 </p>
                 <h2 className="mt-3 text-3xl font-bold text-stone-900 sm:text-4xl">
                   Dibuat dengan penuh cinta,{" "}
-                  <span className="text-amber-700">Served with Love</span>
+                  <span className="text-amber-700">Sepenuh Hati</span>
                 </h2>
                 <p className="mt-4 leading-relaxed text-stone-600">
                   Sinopsis Coffee berawal dari satu ide sederhana: kopi enak
@@ -169,7 +169,7 @@ export default function HomePage() {
                 <div className="aspect-[4/3] overflow-hidden rounded-2xl">
                   <img
                     src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80"
-                    alt="Sinopsis Coffee cafe interior"
+                    alt="Interior kafe Sinopsis Coffee"
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -187,7 +187,7 @@ export default function HomePage() {
                   Menu Favorit
                 </p>
                 <h2 className="mt-1 text-3xl font-bold text-stone-900 sm:text-4xl">
-                  Featured Menu
+                  Menu Favorit
                 </h2>
               </div>
               <Link

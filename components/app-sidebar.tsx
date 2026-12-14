@@ -27,20 +27,20 @@ const data = {
   ],
   main: [
     {
-      title: "Inventory",
+      title: "Persediaan Barang",
       url: "#",
       icon: <Package />,
       items: [
         {
-          title: "Item",
+          title: "Barang",
           url: "/admin/item",
         },
         {
-          title: "Stock In",
+          title: "Barang Masuk",
           url: "/admin/stock-in",
         },
         {
-          title: "Stock Out",
+          title: "Barang Keluar",
           url: "/admin/stock-out",
         },
         {
@@ -55,7 +55,7 @@ const data = {
       icon: <UsersIcon />,
       items: [
         {
-          title: "Schedule",
+          title: "Jadwal",
           url: "/admin/schedule",
         },
       ],
@@ -63,12 +63,12 @@ const data = {
   ],
   settings: [
     {
-      name: "Users",
+      name: "Pengguna",
       url: "/admin/user",
       icon: <Users />,
     },
     {
-      name: "Role",
+      name: "Peran",
       url: "/admin/role",
       icon: <ShieldCheck />,
     },

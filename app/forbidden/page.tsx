@@ -15,7 +15,7 @@ export default function ForbiddenPage() {
         </div>
 
         <p className="font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase">
-          403 Forbidden
+          Error 403
         </p>
 
         <h1 className="mt-1 text-xl font-semibold tracking-tight">
@@ -42,7 +42,7 @@ export default function ForbiddenPage() {
             className="inline-flex h-9 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             <Home className="size-4" />
-            Ke Dashboard
+            Ke Dasbor
           </Link>
         </div>
       </div>

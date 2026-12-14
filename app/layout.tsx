@@ -18,13 +18,13 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Sinopsis Coffee",
   description:
-    "Sinopsis Coffee — cozy cafe offering handcrafted specialty coffees, artisan pastries, and wholesome meals. Visit us today.",
+    "Sinopsis Coffee — kafe nyaman dengan kopi spesial seduhan tangan, pastry artisan, dan hidangan sehat. Kunjungi kami hari ini.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="id"
       suppressHydrationWarning
       className={cn(
         "h-full",

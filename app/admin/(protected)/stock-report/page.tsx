@@ -191,7 +191,7 @@ export default function StockReportPage() {
 
     const exportRows: ExportRow[] = sortedRows.map((row) => ({
       SKU: row.sku,
-      "Nama Item": row.name,
+      "Nama Barang": row.name,
       Satuan: row.unit,
       "Stok Awal": row.openingStock,
       "Barang Masuk": row.stockIn,
@@ -205,7 +205,7 @@ export default function StockReportPage() {
         : "Periode: Semua tanggal";
 
     exportToExcel({
-      fileName: `laporan-stok_${dateRange.from || "all"}_${dateRange.to || "all"}`,
+      fileName: `laporan-stok_${dateRange.from || "semua"}_${dateRange.to || "all"}`,
       sheets: [
         {
           sheetName: "Laporan Stok",
@@ -214,7 +214,7 @@ export default function StockReportPage() {
           data: exportRows,
           columns: [
             { header: "SKU", key: "SKU", width: 18 },
-            { header: "Nama Item", key: "Nama Item", width: 30 },
+            { header: "Nama Barang", key: "Nama Barang", width: 30 },
             { header: "Satuan", key: "Satuan", width: 10 },
             { header: "Stok Awal", key: "Stok Awal", width: 12, align: "right", format: "number" },
             { header: "Barang Masuk", key: "Barang Masuk", width: 14, align: "right", format: "number" },
@@ -223,7 +223,7 @@ export default function StockReportPage() {
           ],
           totalRow: {
             SKU: "TOTAL",
-            "Nama Item": `${sortedRows.length} item`,
+            "Nama Barang": `${sortedRows.length} barang`,
             Satuan: "",
             "Stok Awal": sortedRows.reduce((sum, row) => sum + row.openingStock, 0),
             "Barang Masuk": totals.stockIn,
@@ -234,7 +234,9 @@ export default function StockReportPage() {
       ],
     });
 
-    toast.success("Laporan stok diekspor");
+    toast.success("Berhasil", {
+      description: "Laporan stok berhasil diekspor.",
+    });
   }
 
   if (isPending || loading) {
@@ -289,7 +291,7 @@ export default function StockReportPage() {
                   onSort={handleSort}
                 />
                 <SortableHead
-                  label="Nama Item"
+                  label="Nama Barang"
                   columnKey="name"
                   sort={sort}
                   onSort={handleSort}

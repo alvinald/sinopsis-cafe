@@ -61,9 +61,9 @@ const UserDetail = ({
             </div>
             <div className="flex items-center justify-between">
               <span className="text-xs text-muted-foreground">
-                Hak Akses (Role)
+                Hak Akses
               </span>
-              {renderRoleBadge(selectedUser.role?.name ?? "No Akses")}
+              {renderRoleBadge(selectedUser.role?.name ?? "Tanpa Akses")}
             </div>
           </div>
 
@@ -92,7 +92,7 @@ const UserDetail = ({
               }}
             >
               <Edit className="w-4 h-4" />
-              Edit User
+              Ubah Pengguna
             </Button>
           )}
 
@@ -101,7 +101,7 @@ const UserDetail = ({
               <div className="col-span-2 space-y-2 rounded-xl border border-destructive/20 bg-destructive/5 p-3">
                 <p className="text-xs text-muted-foreground">
                   Password {selectedUser.name} akan dikembalikan ke password
-                  default seperti user baru.
+                  default seperti pengguna baru.
                 </p>
                 <div className="flex gap-2">
                   <Button
@@ -136,7 +136,7 @@ const UserDetail = ({
                 onClick={() => setConfirmReset(true)}
               >
                 <KeyRound className="w-4 h-4" />
-                Reset Password
+                Atur Ulang Password
               </Button>
             ))}
         </div>

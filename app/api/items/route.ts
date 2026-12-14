@@ -35,7 +35,7 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     console.error("Error fetching item:", error);
     return NextResponse.json(
-      { error: "Gagal mengambil data item" },
+      { error: "Gagal mengambil data barang" },
       { status: 500 },
     );
   }
@@ -74,7 +74,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: "Item berhasil dibuat",
+      message: "Barang berhasil dibuat",
       data: createdItem,
     });
   } catch (error) {
@@ -85,12 +85,12 @@ export async function POST(request: NextRequest) {
       error.code === "P2002"
     ) {
       return NextResponse.json(
-        { error: "SKU sudah digunakan item lain" },
+        { error: "SKU sudah digunakan barang lain" },
         { status: 409 },
       );
     }
 
-    return NextResponse.json({ error: "Gagal membuat item" }, { status: 500 });
+    return NextResponse.json({ error: "Gagal membuat barang" }, { status: 500 });
   }
 }
 
@@ -131,7 +131,7 @@ export async function PUT(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: "Item berhasil diperbarui",
+      message: "Barang berhasil diperbarui",
       data: updatedItem,
     });
   } catch (error) {
@@ -140,21 +140,21 @@ export async function PUT(request: NextRequest) {
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
       if (error.code === "P2002") {
         return NextResponse.json(
-          { error: "SKU sudah digunakan item lain" },
+          { error: "SKU sudah digunakan barang lain" },
           { status: 409 },
         );
       }
 
       if (error.code === "P2025") {
         return NextResponse.json(
-          { error: "Item tidak ditemukan" },
+          { error: "Barang tidak ditemukan" },
           { status: 404 },
         );
       }
     }
 
     return NextResponse.json(
-      { error: "Gagal memperbarui item" },
+      { error: "Gagal memperbarui barang" },
       { status: 500 },
     );
   }
@@ -194,7 +194,7 @@ export async function DELETE(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: "Item berhasil dihapus",
+      message: "Barang berhasil dihapus",
       data: item,
     });
   } catch (error) {
@@ -203,21 +203,21 @@ export async function DELETE(request: NextRequest) {
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
       if (error.code === "P2003") {
         return NextResponse.json(
-          { error: "Item sedang digunakan dan tidak dapat dihapus" },
+          { error: "Barang sedang digunakan dan tidak dapat dihapus" },
           { status: 409 },
         );
       }
 
       if (error.code === "P2025") {
         return NextResponse.json(
-          { error: "Item tidak ditemukan" },
+          { error: "Barang tidak ditemukan" },
           { status: 404 },
         );
       }
     }
 
     return NextResponse.json(
-      { error: "Gagal menghapus item" },
+      { error: "Gagal menghapus barang" },
       { status: 500 },
     );
   }

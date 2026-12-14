@@ -112,7 +112,7 @@ export default function StockOutFormDialog({
     if (loading) return;
 
     if (!filledLines || filledLines.length === 0) {
-      toast.error("Minimal harus memilih 1 item");
+      toast.error("Minimal harus memilih 1 barang");
       return;
     }
 
@@ -120,10 +120,10 @@ export default function StockOutFormDialog({
     try {
       const result = stockOut ? await updateRequest() : await createRequest();
 
-      toast.success("Success", {
+      toast.success("Berhasil", {
         description: stockOut
-          ? "Data berhasil diperbarui!"
-          : "Data berhasil dibuat!",
+          ? "Data barang keluar berhasil diperbarui."
+          : "Data barang keluar berhasil dibuat.",
       });
       await handleClose(true);
       return result;
@@ -157,7 +157,9 @@ export default function StockOutFormDialog({
     const result = await response.json();
 
     if (!response.ok) {
-      throw new Error(result.message || "Gagal menyimpan data stock-out");
+      throw new Error(
+        result.error || result.message || "Gagal menyimpan data barang keluar",
+      );
     }
 
     return result.data;
@@ -186,7 +188,9 @@ export default function StockOutFormDialog({
     const result = await response.json();
 
     if (!response.ok) {
-      throw new Error(result.message || "Gagal menyimpan data stock-out");
+      throw new Error(
+        result.error || result.message || "Gagal memperbarui data barang keluar",
+      );
     }
 
     return result.data;
@@ -209,12 +213,12 @@ export default function StockOutFormDialog({
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
             <h2 id="create-stockOut-title" className="text-lg font-semibold">
-              {stockOut ? "Edit Stock-out" : "Buat Stock-out"}
+              {stockOut ? "Ubah Barang Keluar" : "Buat Barang Keluar"}
             </h2>
             <p className="text-xs text-muted-foreground">
               {stockOut
-                ? "Ubah item pada stock-out ini. Hanya bisa saat status Menunggu."
-                : "Satu stock-out dapat berisi beberapa item."}
+                ? "Ubah barang pada transaksi ini. Hanya bisa saat status Menunggu."
+                : "Satu transaksi dapat berisi beberapa barang."}
             </p>
           </div>
           <Button
@@ -242,9 +246,9 @@ export default function StockOutFormDialog({
 
         <Field className="mt-4">
           <div className="flex items-center justify-between">
-            <FieldLabel>Item</FieldLabel>
+            <FieldLabel>Barang</FieldLabel>
             <span className="text-[11px] text-muted-foreground tabular-nums">
-              {filledLines.length} item ·{" "}
+              {filledLines.length} barang ·{" "}
               {filledLines.reduce((sum, line) => sum + parseInt(line.qty), 0)}{" "}
               unit
             </span>
@@ -272,14 +276,14 @@ export default function StockOutFormDialog({
                     autoHighlight
                   >
                     <ComboboxInput
-                      aria-label={`Item baris ${index + 1}`}
-                      placeholder="Cari item…"
+                      aria-label={`Barang baris ${index + 1}`}
+                      placeholder="Cari barang…"
                       showClear={Boolean(line.itemId)}
                       className="h-8 w-full min-w-0 flex-1 [&>input]:text-xs"
                     />
 
                     <ComboboxContent>
-                      <ComboboxEmpty>Tidak ada item cocok.</ComboboxEmpty>
+                      <ComboboxEmpty>Tidak ada barang cocok.</ComboboxEmpty>
                       <ComboboxList>
                         {(option) => (
                           <ComboboxItem
@@ -331,7 +335,7 @@ export default function StockOutFormDialog({
 
           {hasDuplicateItem && (
             <p className="mt-2 text-xs text-destructive">
-              Item yang sama tidak boleh dipilih dua kali.
+              Barang yang sama tidak boleh dipilih dua kali.
             </p>
           )}
         </Field>
@@ -339,7 +343,7 @@ export default function StockOutFormDialog({
         <div className="mt-4">
           <Button type="button" variant="outline" size="sm" onClick={addLineFn}>
             <Plus className="size-3.5" />
-            Tambah Item
+            Tambah Barang
           </Button>
         </div>
 
@@ -371,7 +375,7 @@ export default function StockOutFormDialog({
               ) : stockOut ? (
                 "Simpan Perubahan"
               ) : (
-                "Buat Permintaan"
+                "Buat Barang Keluar"
               )}
             </Button>
           </div>

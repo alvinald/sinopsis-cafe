@@ -15,7 +15,6 @@ import {
 } from "@/components/ui/card";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Coffee } from "lucide-react";
 
 export function LoginForm({
   className,
@@ -86,7 +85,7 @@ export function LoginForm({
                   htmlFor="password"
                   className="text-xs font-semibold tracking-wide text-muted-foreground"
                 >
-                  Password
+                  Kata Sandi
                 </FieldLabel>
                 <Input
                   id="password"

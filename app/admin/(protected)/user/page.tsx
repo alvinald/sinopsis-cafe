@@ -63,7 +63,7 @@ export default function UserListPage() {
   const fetchUsers = useCallback(async () => {
     try {
       const response = await fetch(`/api/user`);
-      if (!response.ok) throw new Error("Gagal mengambil data users");
+      if (!response.ok) throw new Error("Gagal mengambil data pengguna");
       const data: UsersList[] = await response.json();
       setUsers(data);
       return data;
@@ -76,7 +76,7 @@ export default function UserListPage() {
   const fetchDepts = useCallback(async () => {
     try {
       const response = await fetch(`/api/dept`);
-      if (!response.ok) throw new Error("Gagal mengambil data role");
+      if (!response.ok) throw new Error("Gagal mengambil data departemen");
       const data: Department[] = await response.json();
       setDepts(data);
       return data;
@@ -89,7 +89,7 @@ export default function UserListPage() {
   const fetchJobTitles = useCallback(async () => {
     try {
       const response = await fetch(`/api/job-title`);
-      if (!response.ok) throw new Error("Gagal mengambil data job title");
+      if (!response.ok) throw new Error("Gagal mengambil data jabatan");
       const data: JobTitleWithDept[] = await response.json();
       setJobTitles(data);
       return data;
@@ -102,7 +102,7 @@ export default function UserListPage() {
   const fetchRoles = useCallback(async () => {
     try {
       const response = await fetch(`/api/role`);
-      if (!response.ok) throw new Error("Gagal mengambil data role");
+      if (!response.ok) throw new Error("Gagal mengambil data peran");
       const data: Role[] = await response.json();
       setRoles(data);
       return data;
@@ -136,7 +136,7 @@ export default function UserListPage() {
       const matchSearch =
         user.name.toLowerCase().includes(search.toLowerCase()) ||
         user.email.toLowerCase().includes(search.toLowerCase()) ||
-        user.jobTitle?.name.toLowerCase().includes(search.toLowerCase());
+        user.jobTitle?.name?.toLowerCase().includes(search.toLowerCase());
 
       const matchDept =
         deptFilter === "" || user.department?.name === deptFilter;
@@ -188,16 +188,21 @@ export default function UserListPage() {
       const result = await response.json().catch(() => null);
 
       if (!response.ok) {
-        toast.error(result?.message || "Gagal menyimpan data user");
+        toast.error("Gagal", {
+          description:
+            result?.error ||
+            result?.message ||
+            "Gagal menyimpan data pengguna.",
+        });
         return;
       }
 
       await fetchUsers();
 
-      toast.success("Success", {
+      toast.success("Berhasil", {
         description: isCreate
-          ? "Data berhasil dibuat!"
-          : "Data berhasil diubah!",
+          ? "Data pengguna berhasil dibuat."
+          : "Data pengguna berhasil diubah.",
       });
       setUserForm(null);
       return result?.data;
@@ -220,11 +225,19 @@ export default function UserListPage() {
       const result = await response.json().catch(() => null);
 
       if (!response.ok) {
-        toast.error(result?.message || "Gagal mereset password user");
+        toast.error("Gagal", {
+          description:
+            result?.error ||
+            result?.message ||
+            "Gagal mengatur ulang kata sandi pengguna.",
+        });
         return;
       }
 
-      toast.success(result?.message || "Password berhasil direset");
+      toast.success("Berhasil", {
+        description:
+          result?.message ?? "Kata sandi berhasil diatur ulang.",
+      });
       setSelectedUser(null);
     } catch {
       toast.error("Tidak dapat terhubung ke server");

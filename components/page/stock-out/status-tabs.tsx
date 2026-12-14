@@ -39,7 +39,7 @@ export default function StatusTabs({
   return (
     <div
       role="tablist"
-      aria-label="Status stock-out"
+      aria-label="Status barang keluar"
       className="sticky top-0.5 z-10 mb-3 flex gap-1 overflow-x-auto rounded-xl border border-border bg-muted/40 p-1.5 shadow-sm backdrop-blur-sm"
     >
       {StockOutStatusSchema.options.map((status) => {

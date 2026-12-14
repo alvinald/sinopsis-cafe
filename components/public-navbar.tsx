@@ -8,7 +8,7 @@ import { Logo } from "@/components/logo"
 
 // Daftar menu utama (hanya Home dan Menu, seperti source).
 const navLinks = [
-  { to: "/", label: "Home" },
+  { to: "/", label: "Beranda" },
   { to: "/menu", label: "Menu" },
 ]
 

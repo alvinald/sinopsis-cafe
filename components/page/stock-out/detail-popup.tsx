@@ -45,7 +45,7 @@ export function DetailPopup({
               {stockOut.number}
             </p>
             <h2 id="detail-stockOut-title" className="text-lg font-semibold">
-              Detail Stock-out
+              Detail Barang Keluar
             </h2>
           </div>
           <div className="flex shrink-0 items-center gap-2">
@@ -117,10 +117,10 @@ export function DetailPopup({
         <div className="mt-4">
           <div className="mb-1.5 flex items-center justify-between">
             <h3 className="text-xs font-medium text-muted-foreground">
-              Item dalam stock-out
+              Barang dalam transaksi
             </h3>
             <span className="text-[11px] text-muted-foreground tabular-nums">
-              {stockOut.items.length} item ·{" "}
+              {stockOut.items.length} barang ·{" "}
               {stockOut.items.reduce((sum, line) => sum + line.qty, 0)} unit
             </span>
           </div>
@@ -129,7 +129,7 @@ export function DetailPopup({
             <table className="w-full min-w-[420px] text-sm">
               <thead className="bg-muted/50 text-left text-xs text-muted-foreground">
                 <tr>
-                  <th className="px-3 py-2 font-medium">Item</th>
+                  <th className="px-3 py-2 font-medium">Barang</th>
                   <th className="px-3 py-2 font-medium">SKU</th>
                   <th className="px-3 py-2 text-right font-medium">Qty</th>
                 </tr>

@@ -44,7 +44,7 @@ export default async function Page() {
 
         <div className="relative z-10 flex items-center gap-3 text-xs tracking-wide text-white/50">
           <span className="h-px w-10 bg-white/30" />
-          Admin Panel
+          Panel Admin
         </div>
       </section>
 

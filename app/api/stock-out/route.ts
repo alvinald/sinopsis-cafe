@@ -62,9 +62,9 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(stockOut);
   } catch (error) {
-    console.error("Error processing stock-out:", error);
+    console.error("Error fetching stock-out:", error);
     return NextResponse.json(
-      { error: "Gagal mengambil data stock-out" },
+      { error: "Gagal mengambil data barang keluar" },
       { status: 500 },
     );
   }
@@ -106,9 +106,8 @@ export async function POST(request: NextRequest) {
     });
 
     const number = `0000${count}`.slice(-4);
-    console.log(number);
     const stockOutNumber = `SOUT-${year}${month}-${number}`;
-    const updatedSchedule = await prisma.stockOut.create({
+    const created = await prisma.stockOut.create({
       data: {
         number: stockOutNumber,
         note: note,
@@ -123,11 +122,15 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    return NextResponse.json(updatedSchedule);
+    return NextResponse.json({
+      success: true,
+      message: "Barang keluar berhasil dibuat",
+      data: created,
+    });
   } catch (error) {
-    console.error("Error fetching stockOut request:", error);
+    console.error("Error creating stock-out:", error);
     return NextResponse.json(
-      { error: "Gagal menyimpan data stock-out" },
+      { error: "Gagal menyimpan data barang keluar" },
       { status: 500 },
     );
   }
@@ -181,11 +184,15 @@ export async function PUT(request: NextRequest) {
       });
     });
 
-    return NextResponse.json(updatedStockOut);
+    return NextResponse.json({
+      success: true,
+      message: "Barang keluar berhasil diperbarui",
+      data: updatedStockOut,
+    });
   } catch (error) {
-    console.error("Error processing stock-out:", error);
+    console.error("Error updating stock-out:", error);
     return NextResponse.json(
-      { error: "Gagal mengambil data schedules" },
+      { error: "Gagal memperbarui data barang keluar" },
       { status: 500 },
     );
   }

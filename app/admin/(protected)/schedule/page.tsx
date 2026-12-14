@@ -12,6 +12,7 @@ import {
 } from "date-fns";
 import { id } from "date-fns/locale";
 import { ChevronLeft, ChevronRight, Plus, Search } from "lucide-react";
+import { toast } from "sonner";
 import { UserSchedule } from "@/lib/types/schedule-types";
 import { useRouter } from "next/navigation";
 import FormSchedule from "@/components/page/schedule/form-schedule";
@@ -30,17 +31,6 @@ export default function ShiftSchedulePage() {
     useState<selectedSchedule | null>();
   const router = useRouter();
 
-  const itemsHeader = [
-    {
-      title: "Karyawan",
-    },
-    {
-      title: "Schedule",
-      url: "admin/schedule",
-    },
-  ];
-
-  const [error, setError] = useState<string | null>(null);
   const [updatedData, setUpdatedData] = useState<boolean>(true);
 
   // Rentang hari dalam 1 minggu berjalan (Senin - Minggu)
@@ -149,11 +139,16 @@ export default function ShiftSchedulePage() {
       const json = (await res.json().catch(() => null)) as {
         error?: string;
       } | null;
-      setError(json?.error || "Gagal membuat user");
+      toast.error("Gagal", {
+        description: json?.error || "Gagal menyimpan jadwal shift.",
+      });
       return;
     }
     setSelectedSchedule(null);
     setUpdatedData(true);
+    toast.success("Berhasil", {
+      description: "Jadwal shift berhasil diperbarui.",
+    });
     return;
   };
 
@@ -164,7 +159,7 @@ export default function ShiftSchedulePage() {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
           <div>
             <h1 className="text-2xl font-bold text-gray-900">
-              Jadwal Shift Kerja {selectedSchedule?.name}
+              Jadwal Shift Kerja
             </h1>
           </div>
           <div className="flex items-center gap-2">

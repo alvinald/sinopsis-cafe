@@ -66,7 +66,7 @@ export const columns = columnHelper.columns([
             !table.getIsAllPageRowsSelected()
           }
           onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-          aria-label="Select all"
+          aria-label="Pilih semua"
         />
       </div>
     ),
@@ -75,7 +75,7 @@ export const columns = columnHelper.columns([
         <Checkbox
           checked={row.getIsSelected()}
           onCheckedChange={(value) => row.toggleSelected(!!value)}
-          aria-label="Select row"
+          aria-label="Pilih baris"
         />
       </div>
     ),
@@ -83,12 +83,12 @@ export const columns = columnHelper.columns([
     enableHiding: false,
   }),
   columnHelper.accessor("header", {
-    header: "Header",
+    header: "Judul",
     cell: ({ row }) => <span className="font-medium">{row.original.header}</span>,
     enableHiding: false,
   }),
   columnHelper.accessor("type", {
-    header: "Section Type",
+    header: "Jenis Bagian",
     cell: ({ row }) => (
       <div className="w-32">
         <Badge variant="outline" className="px-1.5 text-muted-foreground">
@@ -117,13 +117,13 @@ export const columns = columnHelper.columns([
     ),
   }),
   columnHelper.accessor("limit", {
-    header: () => <div className="w-full text-right">Limit</div>,
+    header: () => <div className="w-full text-right">Batas</div>,
     cell: ({ row }) => (
       <EditableField id={`${row.original.id}-limit`} value={row.original.limit} />
     ),
   }),
   columnHelper.accessor("reviewer", {
-    header: "Reviewer",
+    header: "Peninjau",
     cell: ({ row }) => row.original.reviewer,
   }),
   columnHelper.display({
@@ -141,14 +141,14 @@ export const columns = columnHelper.columns([
           }
         >
           <MoreHorizontal />
-          <span className="sr-only">Open menu</span>
+          <span className="sr-only">Buka menu</span>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-32">
-          <DropdownMenuItem>Edit</DropdownMenuItem>
-          <DropdownMenuItem>Make a copy</DropdownMenuItem>
-          <DropdownMenuItem>Favorite</DropdownMenuItem>
+          <DropdownMenuItem>Ubah</DropdownMenuItem>
+          <DropdownMenuItem>Salin</DropdownMenuItem>
+          <DropdownMenuItem>Favorit</DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
+          <DropdownMenuItem variant="destructive">Hapus</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     ),

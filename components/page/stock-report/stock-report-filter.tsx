@@ -82,7 +82,7 @@ export function StockReportFilter({
           className="w-full sm:w-auto"
         >
           <Download className="size-3.5" />
-          Export Excel
+          Ekspor Excel
         </Button>
       </div>
     </div>

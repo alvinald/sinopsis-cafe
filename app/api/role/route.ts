@@ -53,7 +53,7 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     console.error("Error fetching roles:", error);
     return NextResponse.json(
-      { error: "Gagal mengambil data role" },
+      { error: "Gagal mengambil data peran" },
       { status: 500 },
     );
   }
@@ -90,13 +90,13 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: "Role berhasil dibuat",
+      message: "Peran berhasil dibuat",
       data: createdRole,
     });
   } catch (error) {
     console.error("Error creating role:", error);
     return NextResponse.json(
-      { error: "Gagal membuat role baru" },
+      { error: "Gagal menyimpan data peran" },
       { status: 500 },
     );
   }
@@ -135,13 +135,13 @@ export async function DELETE(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: "Role berhasil dihapus",
+      message: "Peran berhasil dihapus",
       data: deletedRole,
     });
   } catch (error) {
     console.error("Error creating role:", error);
     return NextResponse.json(
-      { error: "Gagal membuat role baru" },
+      { error: "Gagal menyimpan data peran" },
       { status: 500 },
     );
   }

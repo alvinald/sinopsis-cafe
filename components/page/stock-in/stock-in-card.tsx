@@ -74,7 +74,7 @@ export function StockInCard({
           <p className="truncate">{stockIn.createdBy.name}</p>
           <p className="tabular-nums">
             {formatDate(stockIn.createdAt, "dd MMM yyyy")} ·{" "}
-            {stockIn.items.length} item · {totalQty} unit
+            {stockIn.items.length} barang · {totalQty} unit
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
@@ -106,7 +106,7 @@ export function StockInCard({
               type="button"
               variant="outline"
               size="icon-xs"
-              aria-label={`Edit ${stockIn.number}`}
+              aria-label={`Ubah ${stockIn.number}`}
               onClick={onEdit}
             >
               <Pencil className="size-3.5" />

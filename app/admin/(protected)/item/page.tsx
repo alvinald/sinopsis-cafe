@@ -61,7 +61,7 @@ export default function ItemPage() {
           error?: string;
         } | null;
 
-        throw new Error(body?.error ?? "Gagal mengambil data item");
+        throw new Error(body?.error ?? "Gagal mengambil data barang");
       }
 
       const data = (await response.json()) as Item[];
@@ -103,16 +103,16 @@ export default function ItemPage() {
           | { error?: string; message?: string }
           | null;
         const message =
-          body?.error ?? body?.message ?? "Gagal menghapus item";
+          body?.error ?? body?.message ?? "Gagal menghapus barang";
 
-        toast.error("Error", {
+        toast.error("Gagal", {
           description: message,
         });
         throw new Error(message);
       }
 
       await fetchItems();
-      toast.success("Item dihapus", {
+      toast.success("Barang dihapus", {
         description: `${item.name} berhasil dihapus.`,
       });
     },
@@ -128,7 +128,7 @@ export default function ItemPage() {
       const id = itemForm?.mode === "edit" ? itemForm.item.id : null;
 
       if (!isCreate && !id) {
-        throw new Error("Item tidak ditemukan");
+        throw new Error("Barang tidak ditemukan");
       }
 
       const response = await fetch("/api/items", {
@@ -143,12 +143,12 @@ export default function ItemPage() {
       if (!response.ok) {
         throw new Error(
           result?.error ??
-            (isCreate ? "Gagal menambahkan item" : "Gagal memperbarui item"),
+            (isCreate ? "Gagal menambahkan barang" : "Gagal memperbarui barang"),
         );
       }
 
       setItemForm(null);
-      toast.success(isCreate ? "Item ditambahkan" : "Item diperbarui", {
+      toast.success(isCreate ? "Barang ditambahkan" : "Barang diperbarui", {
         description: `${values.name} berhasil disimpan.`,
       });
       await fetchItems();
@@ -174,11 +174,11 @@ export default function ItemPage() {
     <div className="flex flex-1 flex-col py-4 md:py-6">
       <div className="w-full space-y-3 px-4 lg:px-6">
         <PageHeader
-          title="Item"
-          description="Daftar item inventory beserta stok dan satuannya."
+          title="Barang"
+          description="Daftar barang persediaan beserta stok dan satuannya."
           badge={
             <Badge variant="secondary">
-              {loading ? "Memuat..." : `${items.length} item`}
+              {loading ? "Memuat..." : `${items.length} barang`}
             </Badge>
           }
           actions={
@@ -188,7 +188,7 @@ export default function ItemPage() {
                 onClick={() => setItemForm({ mode: "create" })}
               >
                 <Plus className="size-4" />
-                Tambah Item
+                Tambah Barang
               </Button>
             )
           }
@@ -205,7 +205,7 @@ export default function ItemPage() {
             loading={loading}
             getRowId={(row) => row.id}
             searchPlaceholder="Cari SKU, nama, atau satuan..."
-            emptyMessage="Belum ada item."
+            emptyMessage="Belum ada barang."
           />
         )}
       </div>

@@ -22,14 +22,14 @@ export function RoleList({
       <div className="bg-white border border-zinc-200 rounded-2xl p-3 shadow-sm space-y-2.5">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
-            Daftar Role
+            Daftar Peran
           </span>
           {canCreate && (
             <button
               onClick={onCreate}
               className="text-xs font-semibold text-blue-600 hover:underline flex items-center gap-1"
             >
-              <Plus className="w-3.5 h-3.5" /> Role Baru
+              <Plus className="w-3.5 h-3.5" /> Peran Baru
             </button>
           )}
         </div>
@@ -66,7 +66,7 @@ export function RoleList({
       <div className="hidden lg:block bg-zinc-100 border border-zinc-200/80 rounded-2xl p-3 text-xs space-y-1.5">
         <div className="font-semibold text-zinc-700">Tips Ringkas:</div>
         <p className="text-zinc-500 leading-relaxed">
-          Pilih role di panel samping lalu atur checkbox hak akses di sebelah
+          Pilih peran di panel samping lalu atur checkbox hak akses di sebelah
           kanan. Tekan tombol Simpan untuk memperbarui hak akses.
         </p>
       </div>
