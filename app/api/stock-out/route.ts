@@ -105,7 +105,7 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    const number = `0000${count}`.slice(-4);
+    const number = `0000${count + 1}`.slice(-4);
     const stockOutNumber = `SOUT-${year}${month}-${number}`;
     const created = await prisma.stockOut.create({
       data: {

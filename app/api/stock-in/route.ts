@@ -138,7 +138,7 @@ export async function POST(request: NextRequest) {
           },
         },
       });
-      const countStockIn = `0000${count}`.slice(-4);
+      const countStockIn = `0000${count + 1}`.slice(-4);
       const number = `SIN-${year}${month}-${countStockIn}`;
 
       const created = await tx.stockIn.create({
