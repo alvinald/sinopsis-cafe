@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURUM Roastery & Cafe — Cita Rasa Mewah di Setiap Seduhan</title>
+    
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#E6C86E',
+                            dark: '#B59224',
+                        },
+                        obsidian: {
+                            DEFAULT: '#0F0F0F',
+                            light: '#1A1A1A',
+                            card: '#161616'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Menyembunyikan scrollbar pada kategori horizontal mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            background-color: #0F0F0F;
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold selection:text-obsidian">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="sticky top-0 z-50 bg-obsidian/95 backdrop-blur-md border-b border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full border border-gold flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-obsidian transition-colors">
+                        <i data-lucide="coffee" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-xl font-bold tracking-wider text-gold leading-none">AURUM</span>
+                        <span class="text-[9px] tracking-[0.25em] text-gray-400 uppercase mt-1">Roastery & Cafe</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm">
+                    <a href="#beranda" class="text-gray-300 hover:text-gold transition-colors">Beranda</a>
+                    <a href="#tentang" class="text-gray-300 hover:text-gold transition-colors">Tentang Kami</a>
+                    <a href="#promo" class="text-gray-300 hover:text-gold transition-colors">Promo Spesial</a>
+                    <a href="#menu" class="text-gray-300 hover:text-gold transition-colors">Katalog Menu</a>
+                    <a href="#kontak" class="text-gray-300 hover:text-gold transition-colors">Kontak</a>
+                    <a href="#kontak" class="px-5 py-2.5 bg-gold text-obsidian font-semibold rounded hover:bg-gold-light transition-colors">
+                        Kunjungi Kami
+                    </a>
+                </nav>
+
+                <!-- Mobile Icons -->
+                <div class="flex md:hidden items-center gap-4 text-gray-300">
+                    <a href="#menu" aria-label="Cari Menu" class="hover:text-gold">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Menu" class="hover:text-gold">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Nav -->
+        <div id="mobile-dropdown" class="hidden md:hidden bg-obsidian-light border-b border-gold/20 px-4 pt-2 pb-4 space-y-2">
+            <a href="#beranda" class="block py-2 text-gray-300 hover:text-gold">Beranda</a>
+            <a href="#tentang" class="block py-2 text-gray-300 hover:text-gold">Tentang Kami</a>
+            <a href="#promo" class="block py-2 text-gray-300 hover:text-gold">Promo Spesial</a>
+            <a href="#menu" class="block py-2 text-gray-300 hover:text-gold">Katalog Menu</a>
+            <a href="#kontak" class="block py-2 text-gold font-medium">Kunjungi Kami</a>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="beranda" class="relative overflow-hidden bg-obsidian">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <!-- Text Content -->
+                <div class="z-10 space-y-6 text-left">
+                    <p class="text-gold tracking-[0.2em] text-xs sm:text-sm font-semibold uppercase">
+                        Aurum Roastery & Cafe
+                    </p>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white">
+                        Cita Rasa Mewah <br>
+                        <span class="text-gold italic">di Setiap Seduhan</span>
+                    </h1>
+                    <p class="text-gray-400 text-sm sm:text-base max-w-lg leading-relaxed">
+                        Menyajikan kopi artisan pilihan yang disangrai dengan presisi tinggi, dipadukan dengan hidangan istimewa dalam suasana hangat dan eksklusif.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#menu" class="px-6 py-3 bg-gold text-obsidian font-semibold text-sm rounded hover:bg-gold-light transition-colors">
+                            Lihat Katalog Menu
+                        </a>
+                        <a href="#tentang" class="px-6 py-3 border border-gold/50 text-white font-medium text-sm rounded hover:border-gold hover:text-gold transition-colors">
+                            Tentang Kami
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Image -->
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-gold/10 blur-3xl rounded-full pointer-events-none"></div>
+                    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1000&q=80" 
+                         alt="Aurum Signature Latte" 
+                         class="relative w-full h-[320px] sm:h-[420px] object-cover rounded-xl border border-gold/20 shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TENTANG KAMI ================= -->
+    <section id="tentang" class="py-16 lg:py-24 bg-obsidian-light border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Text -->
+                <div class="space-y-6 order-2 lg:order-1">
+                    <div>
+                        <p class="text-gold text-xs uppercase tracking-widest font-semibold mb-2">Tentang Kami</p>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Warisan & Filosofi Kami</h2>
+                    </div>
+                    <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+                        Setiap cangkir di Aurum Roastery & Cafe adalah hasil dedikasi panjang dari petani kopi lokal pilihan hingga tangan barista berpengalaman kami. Kami percaya bahwa secangkir kopi bukan sekadar minuman, melainkan momen ketenangan di tengah kesibukan Anda.
+                    </p>
+                    
+                    <!-- Feature Badges -->
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <div class="flex items-center gap-2 bg-obsidian px-4 py-2.5 rounded-full border border-gold/20 text-xs sm:text-sm text-gray-200">
+                            <i data-lucide="bean" class="w-4 h-4 text-gold"></i>
+                            <span>Biji Kopi Pilihan</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-obsidian px-4 py-2.5 rounded-full border border-gold/20 text-xs sm:text-sm text-gray-200">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-gold"></i>
+                            <span>Suasana Eksklusif</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-obsidian px-4 py-2.5 rounded-full border border-gold/20 text-xs sm:text-sm text-gray-200">
+                            <i data-lucide="award" class="w-4 h-4 text-gold"></i>
+                            <span>Barista Berpengalaman</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interior Image -->
+                <div class="order-1 lg:order-2">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80" 
+                         alt="Interior Aurum Cafe" 
+                         class="w-full h-[280px] sm:h-[360px] object-cover rounded-xl border border-gold/20 shadow-xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDER PROMO SPESIAL ================= -->
+    <section id="promo" class="py-16 bg-obsidian">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <p class="text-gold text-xs uppercase tracking-widest font-semibold mb-1">Promo Bulan Ini</p>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">Promo Spesial Bulan Ini</h2>
+                </div>
+                <!-- Controls -->
+                <div class="flex items-center gap-2">
+                    <button id="prev-slide" aria-label="Slide sebelumnya" class="w-9 h-9 rounded-full border border-gold/40 flex items-center justify-center text-gold hover:bg-gold hover:text-obsidian transition-colors">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <button id="next-slide" aria-label="Slide berikutnya" class="w-9 h-9 rounded-full bg-gold flex items-center justify-center text-obsidian hover:bg-gold-light transition-colors">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Slider Container -->
+            <div class="relative overflow-hidden rounded-2xl border border-gold/30 shadow-2xl">
+                <div id="promo-track" class="flex transition-transform duration-500 ease-in-out">
+                    
+                    <!-- Slide 1 -->
+                    <div class="min-w-full grid grid-cols-1 md:grid-cols-12 bg-gradient-to-r from-gold via-[#E2C258] to-gold-dark text-obsidian">
+                        <div class="md:col-span-6 relative h-56 md:h-80">
+                            <span class="absolute top-4 right-4 z-10 bg-obsidian text-gold text-xs font-semibold px-3 py-1 rounded-full">
+                                Promo Terbatas
+                            </span>
+                            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80" 
+                                 alt="Aurum Morning Combo" class="w-full h-full object-cover">
+                        </div>
+                        <div class="md:col-span-6 p-6 sm:p-10 flex flex-col justify-center">
+                            <p class="text-xs font-bold uppercase tracking-widest opacity-80 mb-2">Morning Special</p>
+                            <h3 class="font-serif text-2xl sm:text-4xl font-bold mb-2">AURUM MORNING COMBO</h3>
+                            <p class="text-sm sm:text-base font-medium opacity-90 mb-4">
+                                Nikmati Aurum Signature Latte + Almond Croissant panggang segar.
+                            </p>
+                            <p class="text-2xl sm:text-3xl font-bold mb-1">Hanya Rp 65.000</p>
+                            <p class="text-xs opacity-75 italic">(Berlaku Setiap Hari 07:00 - 11:00 WIB)</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="min-w-full grid grid-cols-1 md:grid-cols-12 bg-gradient-to-r from-obsidian-light via-[#222222] to-obsidian text-white">
+                        <div class="md:col-span-6 relative h-56 md:h-80">
+                            <span class="absolute top-4 right-4 z-10 bg-gold text-obsidian text-xs font-semibold px-3 py-1 rounded-full">
+                                Weekend Deal
+                            </span>
+                            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80" 
+                                 alt="Cold Brew Reserve" class="w-full h-full object-cover">
+                        </div>
+                        <div class="md:col-span-6 p-6 sm:p-10 flex flex-col justify-center">
+                            <p class="text-gold text-xs font-bold uppercase tracking-widest mb-2">Penawaran Akhir Pekan</p>
+                            <h3 class="font-serif text-2xl sm:text-4xl font-bold mb-2 text-gold">GOLD RESERVE COLD BREW</h3>
+                            <p class="text-sm sm:text-base text-gray-300 mb-4">
+                                Beli 2 botol Cold Brew Gold Reserve 250ml gratis 1 Pain au Chocolat.
+                            </p>
+                            <p class="text-2xl sm:text-3xl font-bold text-white mb-1">Mulai Rp 90.000</p>
+                            <p class="text-xs text-gray-400 italic">(Berlaku Jumat - Minggu, Dine-in & Takeaway)</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="min-w-full grid grid-cols-1 md:grid-cols-12 bg-gradient-to-r from-[#2A2210] via-[#1A160B] to-obsidian text-white">
+                        <div class="md:col-span-6 relative h-56 md:h-80">
+                            <span class="absolute top-4 right-4 z-10 bg-gold text-obsidian text-xs font-semibold px-3 py-1 rounded-full">
+                                Menu Baru
+                            </span>
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80" 
+                                 alt="Wagyu Rice Bowl" class="w-full h-full object-cover">
+                        </div>
+                        <div class="md:col-span-6 p-6 sm:p-10 flex flex-col justify-center">
+                            <p class="text-gold text-xs font-bold uppercase tracking-widest mb-2">Lunch Pairing</p>
+                            <h3 class="font-serif text-2xl sm:text-4xl font-bold mb-2 text-gold">AURUM LUNCH BUNDLE</h3>
+                            <p class="text-sm sm:text-base text-gray-300 mb-4">
+                                Wagyu Rice Bowl pilihan lengkap dengan Iced Tea atau Americano.
+                            </p>
+                            <p class="text-2xl sm:text-3xl font-bold text-white mb-1">Hanya Rp 88.000</p>
+                            <p class="text-xs text-gray-400 italic">(Berlaku Senin - Jumat 12:00 - 15:00 WIB)</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Dots -->
+            <div class="flex justify-center gap-2 mt-4" id="slider-dots">
+                <button class="dot w-2.5 h-2.5 rounded-full bg-gold transition-all" data-index="0" aria-label="Slide 1"></button>
+                <button class="dot w-2.5 h-2.5 rounded-full bg-gray-600 hover:bg-gold/60 transition-all" data-index="1" aria-label="Slide 2"></button>
+                <button class="dot w-2.5 h-2.5 rounded-full bg-gray-600 hover:bg-gold/60 transition-all" data-index="2" aria-label="Slide 3"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= KATALOG MENU ================= -->
+    <section id="menu" class="py-16 bg-obsidian-light border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <p class="text-gold text-xs uppercase tracking-widest font-semibold mb-2">Pure Catalog</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">Katalog Menu Kami</h2>
+                <p class="text-gray-400 text-sm">
+                    Seluruh harga tertera dalam rentang varian ukuran atau pilihan penyajian. Pemesanan dapat dilakukan langsung di meja kasir.
+                </p>
+            </div>
+
+            <!-- Sticky Category Filter Bar (Mobile & Desktop) -->
+            <div class="sticky top-20 z-30 bg-obsidian-light/95 backdrop-blur-md py-4 mb-8 border-b border-gold/10">
+                <div class="flex items-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar pb-1 justify-start md:justify-center">
+                    <button onclick="scrollToCategory('semua', this)" class="cat-btn active shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors bg-gold text-obsidian">
+                        Semua
+                    </button>
+                    <button onclick="scrollToCategory('kopi-spesial', this)" class="cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors bg-obsidian border border-gold/20 text-gray-300 hover:border-gold hover:text-gold">
+                        Kopi Spesial
+                    </button>
+                    <button onclick="scrollToCategory('manual-brew', this)" class="cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors bg-obsidian border border-gold/20 text-gray-300 hover:border-gold hover:text-gold">
+                        Manual Brew
+                    </button>
+                    <button onclick="scrollToCategory('pastry', this)" class="cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors bg-obsidian border border-gold/20 text-gray-300 hover:border-gold hover:text-gold">
+                        Pastry & Bakery
+                    </button>
+                    <button onclick="scrollToCategory('makanan', this)" class="cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors bg-obsidian border border-gold/20 text-gray-300 hover:border-gold hover:text-gold">
+                        Makanan Utama
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu Sections -->
+            <div class="space-y-12" id="menu-container">
+
+                <!-- Kategori: Kopi Spesial -->
+                <div id="kopi-spesial" class="menu-section scroll-mt-40">
+                    <div class="flex items-center gap-2 mb-5 border-b border-gold/20 pb-2">
+                        <i data-lucide="coffee" class="w-5 h-5 text-gold"></i>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Kopi Spesial</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                        <!-- Card Item (Horizontal on mobile, vertical on desktop) -->
+                        <div class="bg-obsidian-card border border-white/10 hover:border-gold/50 rounded-xl p-3 sm:p-4 transition-colors flex md:flex-col items-center md:items-stretch gap-3 sm:gap-4">
+                            <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=500&q=80" alt="Aurum Signature Latte" class="w-16 h-16 md:w-full md:h-48 object-cover rounded-lg shrink-0">
+                            <div class="flex-1 min-w-0 flex flex-row md:flex-col items-center md:items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <h4 class="font-semibold text-white text-sm sm:text-base truncate">Aurum Signature Latte</h4>
+                                    <p class="text-xs text-gray-400 truncate">Panas / Dingin • Reg / Large</p>
+                                </div>
+                                <span class="text-gold font-semibold text-xs sm:text-sm whitespace-nowrap shrink-0 md:mt-2">
+                                    Rp 42.000 – Rp 52.000
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="bg-obsidian-card border border-white/10 hover:border-gold/50 rounded-xl p-3 sm:p-4 transition-colors flex md:flex-col items-center md:items-stretch gap-3 sm:gap-4">
+                            <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=500&q=80" alt="Cold Brew Gold Reserve" class="w-16 h-16 md:w-full md:h-48 object-cover rounded-lg shrink-0">
+                            <div class="flex-1 min-w-0 flex flex-row md:flex-col items-center md:items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <h4 class="font-semibold text-white text-sm sm:text-base truncate">Cold Brew Gold Reserve</h4>
+                                    <p class="text-xs text-gray-400 truncate">Original / Sweet Cream</p>
+                                </div>
+                                <span class="text-gold font-semibold text-xs sm:text-sm whitespace-nowrap shrink-0 md:mt-2">
+                                    Rp 48.000 – Rp 52.000
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="bg-obsidian-card border border-white/10 hover:border-gold/50 rounded-xl p-3 sm:p-4 transition-colors flex md:flex-col items-center md:items-stretch gap-3 sm:gap-4">
+                            <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=500&q=80" alt="Salted Caramel Macchiato" class="w-16 h-16 md:w-full md:h-48 object-cover rounded-lg shrink-0">
+                            <div class="flex-1 min-w-0 flex flex-row md:flex-col items-center md:items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <h4 class="font-semibold text-white text-sm sm:text-base truncate">Caramel Gold Macchiato</h4>
+                                    <p class="text-xs text-gray-400 truncate">Panas / Dingin • Oat / Dairy</p>
+                                </div>
+                                <span class="text-gold font-semibold text-xs sm:text-sm whitespace-nowrap shrink-0 md:mt-2">
+                                    Rp 45.000 – Rp 58.000
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kategori: Manual Brew -->
+                <div id="manual-brew" class="menu-section scroll-mt-40">
+                    <div class="flex items-center gap-2 mb-5 border-b border-gold/20 pb-2">
+                        <i data-lucide="droplets" class="w-5 h-5 text-gold"></i>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Manual Brew</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                        <div class="bg-obsidian-card border border-white/10 hover:border-gold/50 rounded-xl p-3 sm:p-4 transition-colors flex md:flex-col items-center md:items-stretch gap-3 sm:gap-4">
+                            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=500&q=80" alt="V60 Single Origin" class="w-16 h-16 md:w-full md:h-48 object-cover rounded-lg shrink-0">
+                            <div class="flex-1 min-w-0 flex flex-row md:flex-col items-center md:items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <h4 class="font-semibold text-white text-sm sm:text-base truncate">V60 Single Origin</h4>
+                                    <p class="text-xs text-gray-400 truncate">Gayo / Toraja / Flores</p>
+                                </div>
+                                <span class="text-gold font-semibold text-xs sm:text-sm whitespace-nowrap shrink-0 md:mt-2">
+                                    Rp 38.000 – Rp 45.000
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="bg-obsidian-card border border-white/10 hover:border-gold/50 rounded-xl p-3 sm:p-4 transition-colors flex md:flex-col items-center md:items-stretch gap-3 sm:gap-4">
+                            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=500&q=80" alt="Japanese Iced Coffee" class="w-16 h-16 md:w-full md:h-48 object-cover rounded-lg shrink-0">
+                            <div class="flex-1 min-w-0 flex flex-row md:flex-col items-center md:items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <h4 class="font-semibold text-white text-sm sm:text-base truncate">Japanese Iced Coffee</h4>
+                                    <p class="text-xs text-gray-400 truncate">Local / Seasonal Beans</p>
+                                </div>
+                                <span class="text-gold font-semibold text-xs sm:text-sm whitespace-nowrap shrink-0 md:mt-2">
+                                    Rp 40.000 – Rp 48.000
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kategori: Pastry & Bakery -->
+                <div id="pastry" class="menu-section scroll-mt-40">
+                    <div class="flex items-center gap-2 mb-5 border-b border-gold/20 pb-2">
+                        <i data-lucide="croissant" class="w-5 h-5 text-gold"></i>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Pastry & Bakery</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                        <div class="bg-obsidian-card border border-white/10 hover:border-gold/50 rounded-xl p-3 sm:p-4 transition-colors flex md:flex-col items-center md:items-stretch gap-3 sm:gap-4">
+                            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=500&q=80" alt="Almond Croissant" class="w-16 h-16 md:w-full md:h-48 object-cover rounded-lg shrink-0">
+                            <div class="flex-1 min-w-0 flex flex-row md:flex-col items-center md:items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <h4 class="font-semibold text-white text-sm sm:text-base truncate">Almond Croissant</h4>
+                                    <p class="text-xs text-gray-400 truncate">Satuan / Box isi 3</p>
+                                </div>
+                                <span class="text-gold font-semibold text-xs sm:text-sm whitespace-nowrap shrink-0 md:mt-2">
+                                    Rp 38.000 – Rp 105.000
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="bg-obsidian-card border border-white/10 hover:border-gold/50 rounded-xl p-3 sm:p-4 transition-colors flex md:flex-col items-center md:items-stretch gap-3 sm:gap-4">
+                            <img src="https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&w=500&q=80" alt="Pain au Chocolat" class="w-16 h-16 md:w-full md:h-48 object-cover rounded-lg shrink-0">
+                            <div class="flex-1 min-w-0 flex flex-row md:flex-col items-center md:items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <h4 class="font-semibold text-white text-sm sm:text-base truncate">Pain au Chocolat</h4>
+                                    <p class="text-xs text-gray-400 truncate">Satuan / Box isi 3</p>
+                                </div>
+                                <span class="text-gold font-semibold text-xs sm:text-sm whitespace-nowrap shrink-0 md:mt-2">
+                                    Rp 36.000 – Rp 98.000
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kategori: Makanan Utama -->
+                <div id="makanan" class="menu-section scroll-mt-40">
+                    <div class="flex items-center gap-2 mb-5 border-b border-gold/20 pb-2">
+                        <i data-lucide="utensils" class="w-5 h-5 text-gold"></i>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Makanan Utama</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                        <div class="bg-obsidian-card border border-white/10 hover:border-gold/50 rounded-xl p-3 sm:p-4 transition-colors flex md:flex-col items-center md:items-stretch gap-3 sm:gap-4">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80" alt="Wagyu Rice Bowl" class="w-16 h-16 md:w-full md:h-48 object-cover rounded-lg shrink-0">
+                            <div class="flex-1 min-w-0 flex flex-row md:flex-col items-center md:items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <h4 class="font-semibold text-white text-sm sm:text-base truncate">Wagyu Rice Bowl</h4>
+                                    <p class="text-xs text-gray-400 truncate">Original / Double Wagyu</p>
+                                </div>
+                                <span class="text-gold font-semibold text-xs sm:text-sm whitespace-nowrap shrink-0 md:mt-2">
+                                    Rp 75.000 – Rp 105.000
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="bg-obsidian-card border border-white/10 hover:border-gold/50 rounded-xl p-3 sm:p-4 transition-colors flex md:flex-col items-center md:items-stretch gap-3 sm:gap-4">
+                            <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=500&q=80" alt="Truffle Mushroom Pasta" class="w-16 h-16 md:w-full md:h-48 object-cover rounded-lg shrink-0">
+                            <div class="flex-1 min-w-0 flex flex-row md:flex-col items-center md:items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <h4 class="font-semibold text-white text-sm sm:text-base truncate">Truffle Mushroom Pasta</h4>
+                                    <p class="text-xs text-gray-400 truncate">Regular / Extra Truffle</p>
+                                </div>
+                                <span class="text-gold font-semibold text-xs sm:text-sm whitespace-nowrap shrink-0 md:mt-2">
+                                    Rp 68.000 – Rp 85.000
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER / KONTAK ================= -->
+    <footer id="kontak" class="bg-obsidian border-t border-gold/20 py-12 text-center sm:text-left">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-3 gap-8">
+            <div>
+                <span class="font-serif text-xl font-bold tracking-wider text-gold">AURUM</span>
+                <p class="text-gray-400 text-xs mt-2 leading-relaxed">
+                    Menyajikan pengalaman kopi artisan terbaik dengan nuansa eksklusif setiap hari.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-gold font-semibold text-sm mb-2">Lokasi & Jam Buka</h4>
+                <p class="text-gray-400 text-xs">Jl. Senopati No. 88, Jakarta Selatan</p>
+                <p class="text-gray-400 text-xs mt-1">Setiap Hari: 07:00 – 22:00 WIB</p>
+            </div>
+            <div>
+                <h4 class="text-gold font-semibold text-sm mb-2">Hubungi Kami</h4>
+                <p class="text-gray-400 text-xs">Instagram: @aurumroastery</p>
+                <p class="text-gray-400 text-xs mt-1">WhatsApp: +62 812-3456-7890</p>
+            </div>
+        </div>
+        <div class="text-center text-gray-600 text-xs mt-10 pt-6 border-t border-white/5">
+            &copy; 2026 Aurum Roastery & Cafe. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        // Inisialisasi Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Dropdown Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileDropdown = document.getElementById('mobile-dropdown');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileDropdown.classList.toggle('hidden');
+        });
+
+        // Promo Slider Logic
+        const track = document.getElementById('promo-track');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+        const totalSlides = 3;
+
+        function updateSlider(index) {
+            currentSlide = (index + totalSlides) % totalSlides;
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            dots.forEach((dot, i) => {
+                if (i === currentSlide) {
+                    dot.classList.remove('bg-gray-600');
+                    dot.classList.add('bg-gold', 'w-6');
+                } else {
+                    dot.classList.add('bg-gray-600');
+                    dot.classList.remove('bg-gold', 'w-6');
+                }
+            });
+        }
+
+        document.getElementById('next-slide').addEventListener('click', () => updateSlider(currentSlide + 1));
+        document.getElementById('prev-slide').addEventListener('click', () => updateSlider(currentSlide - 1));
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => updateSlider(parseInt(dot.dataset.index)));
+        });
+
+        // Auto Slide setiap 5 detik
+        setInterval(() => updateSlider(currentSlide + 1), 5000);
+
+        // Smooth Scroll & Active Button untuk Kategori Menu
+        function scrollToCategory(categoryId, btnElement) {
+            // Update active styling
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.classList.remove('bg-gold', 'text-obsidian');
+                btn.classList.add('bg-obsidian', 'text-gray-300', 'border', 'border-gold/20');
+            });
+            btnElement.classList.remove('bg-obsidian', 'text-gray-300', 'border', 'border-gold/20');
+            btnElement.classList.add('bg-gold', 'text-obsidian');
+
+            // Scroll logic
+            if (categoryId === 'semua') {
+                document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                const target = document.getElementById(categoryId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        }
+    </script>
+</body>
+</html>

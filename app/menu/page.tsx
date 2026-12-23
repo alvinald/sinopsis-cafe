@@ -18,7 +18,14 @@ import {
 } from "@/components/ui/select";
 
 // Kata yang menandakan menu/kategori tidak perlu ditampilkan.
-const HIDDEN_WORDS = ["new", "additional", "uncategorized"];
+const HIDDEN_WORDS = [
+  "new",
+  "additional",
+  "uncategorized",
+  "custom event",
+  "add on",
+  "slider",
+];
 
 // True jika teks mengandung salah satu kata tersembunyi.
 function isHidden(text: string): boolean {
